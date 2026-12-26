@@ -91,6 +91,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(74,31,42,.35)}
 .card .media{aspect-ratio:329/196;border-radius:8px;overflow:hidden}
 .card .media img{width:100%;height:100%;object-fit:cover}
+.card .media.framed{background:#FDF8F5;padding:3px}
+.card .media.framed img{border-radius:5px}
 .card h3{font-weight:700;font-size:26px;line-height:1.2}
 .card p{font-size:17px;line-height:1.6;color:var(--muted);flex:1}
 
@@ -256,7 +258,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
         <a class="arrow-link plain" href="#contact" data-interest="course"><span class="label">להרשמה לחוג</span><span class="circle"><img src="assets/arrow13.svg" width="13" height="13" alt=""></span></a>
       </article>
       <article class="card reveal">
-        <div class="media"><img src="assets/lectures.jpg" width="329" height="196" alt="מיכל בשיחת וידאו עם הורים" loading="lazy"></div>
+        <div class="media framed"><img src="assets/lectures.jpg" width="329" height="196" alt="מיכל בשיחת וידאו עם הורים" loading="lazy"></div>
         <h3>הרצאות להורים</h3>
         <p>מה באמת נדרש מילד בכיתה א׳ ואיך אפשר לעזור לו להגיע מוכן. בהרצאה לקבוצה או בשיחה אישית.</p>
         <a class="arrow-link plain" href="#contact" data-interest="lecture"><span class="label">לתיאום הרצאה</span><span class="circle"><img src="assets/arrow13.svg" width="13" height="13" alt=""></span></a>
