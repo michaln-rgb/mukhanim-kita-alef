@@ -45,13 +45,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .nav a{position:relative;padding:4px 0}
 .nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .25s}
 .nav a:hover::after{transform:scaleX(1)}
-.btn-outline,.btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap;transition:background .2s,transform .2s}
+.btn-outline,.btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
 .btn-outline{border:1px solid var(--ink);background:#fff}
 .btn-outline:hover{background:var(--beige)}
 .btn-solid{background:var(--peach);color:var(--ink);height:56px}
-.btn-solid:hover{background:#F3A979;transform:translateY(-1px)}
-.btn-outline img,.btn-solid img{transition:transform .2s}
-.btn-outline:hover img,.btn-solid:hover img{transform:translateX(-3px)}
+.btn-solid:hover{background:#F3A979}
 .menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center}
 .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
 .menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;right:0}
@@ -62,9 +60,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 
 /* Arrow link (In Tandem style) */
 .arrow-link{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:18px}
-.arrow-link .circle{width:26px;height:26px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s}
+.arrow-link .circle{width:26px;height:26px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .arrow-link .label{border-bottom:2px solid var(--ink);line-height:1.5}
-.arrow-link:hover .circle{transform:rotate(-45deg)}
+.arrow-link:hover{color:var(--muted)}
+.arrow-link:hover .circle{background:var(--muted)}
+.arrow-link:hover .label{border-bottom-color:var(--muted)}
 .arrow-link.plain .label{border-bottom:0}
 
 /* Hero */
@@ -87,9 +87,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 /* Tracks */
 .tracks{padding-top:40px;padding-bottom:104px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
-.card{border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(74,31,42,.35)}
-.card .media{height:196px;border-radius:14px;overflow:hidden}
+.card .media{aspect-ratio:329/196;border-radius:8px;overflow:hidden}
 .card .media img{width:100%;height:100%;object-fit:cover}
 .card h3{font-weight:700;font-size:26px;line-height:1.2}
 .card p{font-size:17px;line-height:1.6;color:var(--muted);flex:1}
@@ -120,6 +120,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .field input:focus{outline:2px solid var(--peach);outline-offset:2px}
 .field input[aria-invalid="true"]{border-color:#C0392B}
 .interests{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:0}
+.chips{display:flex;gap:10px;flex-wrap:nowrap}
 .interests legend{float:right;font-weight:500;font-size:16px;color:var(--rose);margin-left:4px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;pointer-events:none}
@@ -157,7 +158,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .mobile-menu{position:fixed;inset:64px 0 auto 0;background:#fff;padding:16px 24px 28px;display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 24px -16px rgba(74,31,42,.4);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
   .menu-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
   .mobile-menu a{font-size:20px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .mobile-menu .btn-outline{margin-top:16px;align-self:flex-start;border-bottom:1px solid var(--ink)}
+  .mobile-menu a:last-child{border-bottom:0}
   .hero-row{flex-direction:column-reverse;align-items:stretch}
   .hero-text{width:100%}
   .portrait{width:100%;max-width:420px;align-self:center}
@@ -190,6 +191,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .closing .sub{font-size:18px}
   .form{gap:28px}
   .fields{flex-direction:column}
+  .interests legend{float:none;width:100%;margin:0 0 10px}
+  .chips{gap:8px}
+  .chip label{padding:8px 12px}
   .form .btn-solid{width:100%}
   .footer .cols{flex-direction:column}
 }
@@ -214,7 +218,6 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
     <a href="#tracks">חוג הכנה לכיתה א׳</a>
     <a href="#tracks">הרצאות להורים</a>
     <a href="#about">נעים להכיר</a>
-    <a class="btn-outline" href="#contact"><span>בואו נדבר</span><img src="assets/arrow24.svg" width="24" height="24" alt=""></a>
   </nav>
 </header>
 
@@ -230,7 +233,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
         <p class="bio">אני מיכל וולף, מורה ומחנכת בבית הספר היסודי כבר עשר שנים. <br>אני מכירה מקרוב את מה שנדרש מילד בתחילת דרכו בבית הספר.</p>
         <div class="hero-links">
           <a class="arrow-link" href="#tracks"><span class="label">לשלושת המסלולים</span><span class="circle"><img src="assets/arrow13.svg" width="13" height="13" alt=""></span></a>
-          <a class="arrow-link" href="#about-page" title="עמוד נעים להכיר בקרוב"><span class="label">נעים להכיר</span><span class="circle"><img src="assets/arrow13.svg" width="13" height="13" alt=""></span></a>
+          <a class="arrow-link" href="#about-page"><span class="label">נעים להכיר</span><span class="circle"><img src="assets/arrow13.svg" width="13" height="13" alt=""></span></a>
         </div>
       </div>
       <div class="portrait reveal"><img src="assets/michal.jpg" width="380" height="320" alt="מיכל וולף"></div>
@@ -302,9 +305,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
             </div>
             <fieldset class="interests">
               <legend>מה מעניין אתכם?</legend>
+              <div class="chips">
               <span class="chip" style="--c:var(--orange);--bg:#FDEBDD"><input type="checkbox" id="i-course" name="interest" value="חוג"><label for="i-course">חוג</label></span>
               <span class="chip" style="--c:var(--green);--bg:#EEF2E6"><input type="checkbox" id="i-alef" name="interest" value="אָלֶף"><label for="i-alef">אָלֶף</label></span>
               <span class="chip" style="--c:var(--purple);--bg:#ECEDF6"><input type="checkbox" id="i-lecture" name="interest" value="הרצאה"><label for="i-lecture">הרצאה</label></span>
+              </div>
             </fieldset>
             <p class="form-msg" role="alert" aria-live="polite"></p>
           </div>
