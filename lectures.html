@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הרצאות להורים · מוכנים לכיתה א׳</title>
+<meta name="description" content="הרצאה להורים לילדים בגן חובה: מה באמת צריך לקראת כיתה א׳ ולמי זה מתאים. לקבוצה או בשיחה אישית.">
+<link rel="preload" href="assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/heebo-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/heebo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/heebo-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/heebo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/heebo-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/heebo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:800;src:url(assets/fonts/heebo-hebrew-800-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:800;src:url(assets/fonts/heebo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/heebo-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/heebo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;
+  --ink:#4A1F2A; --ink-80:rgba(74,31,42,.8); --muted:#6A4650;
+  --beige:#F8F3EC; --photo-bg:#F2ECE3; --line:#E9E0D3; --field-line:#E2D6C8;
+  --cream:#FBF6EF; --rose:#D9C9CE;
+  --peach:#F6B98E; --sage:#C9D3B4; --lavender:#C3C6DE;
+  --orange:#E8955F; --green:#8FA672; --purple:#8C8FBF;
+  --max:1184px; --pad:128px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);transition:box-shadow .25s}
+.header.scrolled{box-shadow:0 1px 0 var(--line)}
+.header .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;max-width:1440px;margin:0 auto}
+.logo{font-weight:700;font-size:22px;line-height:28px;white-space:nowrap}
+.nav{display:flex;gap:28px;font-size:16px}
+.nav a{position:relative;padding:4px 0}
+.nav a:hover{color:var(--muted)}
+.nav a[aria-current]{font-weight:500;box-shadow:0 1px 0 var(--ink)}
+.btn-outline,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
+.btn-outline{border:1px solid var(--ink);background:#fff}
+.btn-outline:hover{background:var(--beige)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--muted)}
+.btn-primary,.btn-tall{height:56px}
+.menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;right:0}
+.menu-toggle span::before{top:-7px}.menu-toggle span::after{top:7px}
+.menu-open .menu-toggle span{background:transparent}
+.menu-open .menu-toggle span::before{transform:translateY(7px) rotate(45deg)}
+.menu-open .menu-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* Shared */
+.title{font-weight:900;font-size:40px;line-height:56px;text-wrap:pretty}
+
+/* Hero */
+.hero{display:flex;align-items:center;gap:72px;padding-top:48px;padding-bottom:88px}
+.hero .text{flex:552 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero .eyebrow{font-weight:500;font-size:20px;line-height:28px}
+.hero h1{font-weight:900;font-size:56px;line-height:64px}
+.hero .lead{max-width:480px;font-size:18px;line-height:29px;color:var(--muted)}
+.hero .btn-primary{align-self:flex-start;margin-top:8px}
+.hero .photo{flex:480 1 80px;min-width:0;aspect-ratio:560/432;display:flex;align-items:center;padding:0 40px;border-radius:16px;background:var(--lavender)}
+.hero .photo img{width:100%;height:auto;border-radius:8px}
+
+/* So many options */
+.options{background:var(--beige);padding:88px 0}
+.options .inner{display:flex;align-items:center;gap:84px}
+.options .text{flex:600 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.options p{font-size:18px;line-height:29px;color:var(--muted)}
+.options .key{border-inline-start:2px solid var(--ink);padding-inline-start:24px;font-weight:700;font-size:24px;line-height:36px;color:var(--ink)}
+/* Tilted labels: positions are the label centers, everything scales with the box */
+.pills-box{flex:500 1 0;min-width:0;container-type:inline-size}
+.pills{position:relative;aspect-ratio:500/290;font-weight:700;font-size:8cqw;line-height:1.2}
+.pills span{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);transform:translate(-50%,-50%) rotate(var(--r));padding:.35em .8em;border-radius:99px;white-space:nowrap}
+
+/* Topics */
+.topics{padding-top:88px;padding-bottom:104px}
+.topics .sub{margin-top:12px;max-width:760px;font-size:18px;line-height:29px;color:var(--muted)}
+.topics ul{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;margin-inline:-32px;list-style:none}
+.topics li{padding-inline:32px}
+.topics li + li{border-inline-start:1px solid #E6DCD6}
+.topics svg{display:block;width:112px;height:112px;margin-bottom:20px}
+.topics h3{font-weight:700;font-size:22px;line-height:32px}
+.topics li p{margin-top:8px;font-size:16px;line-height:26px;color:var(--muted)}
+
+/* Contact */
+.contact{background:var(--lavender);padding:88px 0;scroll-margin-top:80px}
+.contact .inner{display:flex;align-items:center;gap:96px}
+.contact .text{flex:656 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.contact h2{font-weight:900;font-size:72px;line-height:84px}
+.contact h2 span{display:block}
+.contact .text p{font-weight:500;font-size:20px;line-height:30px}
+.form{flex:0 0 432px;background:#fff;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 32px rgba(74,31,42,.1)}
+.form .form-title{font-weight:700;font-size:22px;line-height:30px}
+.kind{display:flex;gap:4px;margin:12px 0;padding:4px;border:0;border-radius:999px;background:var(--beige)}
+.kind label{position:relative;flex:1;cursor:pointer}
+.kind input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.kind span{display:block;padding:10px 8px;border-radius:999px;text-align:center;font-size:16px;line-height:24px;color:var(--muted);white-space:nowrap}
+.kind input:checked + span{background:var(--lavender);color:var(--ink);font-weight:500}
+.kind label:hover input:not(:checked) + span{color:var(--ink)}
+.kind input:focus-visible + span{outline:2px solid var(--orange);outline-offset:2px}
+.form .field{width:100%;height:58px;border-radius:999px;border:1px solid var(--field-line);background:#fff;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);text-align:right}
+.form .field::placeholder{color:var(--muted);opacity:1}
+.form .field:focus{outline:2px solid var(--purple);outline-offset:2px}
+.form .field[aria-invalid="true"]{border-color:#C0392B}
+.form-msg{font-size:16px;line-height:24px}
+.form-msg:empty{display:none}
+.form .btn-primary{width:100%;margin-top:12px}
+
+/* Footer */
+.footer{background:var(--lavender);border-top:1px solid var(--ink)}
+.footer .cols{display:flex;justify-content:space-between;align-items:flex-start;padding-top:32px;padding-bottom:32px;gap:32px}
+.footer .col{display:flex;flex-direction:column;gap:8px;font-size:16px}
+.footer strong{font-weight:700}
+.footer .brand{gap:10px}
+.footer .brand strong{font-size:24px}
+.footer a:hover{color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Responsive */
+@media (max-width:1280px){
+  :root{--pad:64px}
+  .hero,.options .inner,.contact .inner{gap:56px}
+  .hero h1{font-size:48px;line-height:56px}
+  .topics ul{margin-inline:-20px}
+  .topics li{padding-inline:20px}
+  .contact h2{font-size:56px;line-height:68px}
+}
+@media (max-width:1024px){
+  :root{--pad:40px}
+  .header .bar{padding:12px 24px}
+  .nav,.header .btn-outline{display:none}
+  .menu-toggle{display:flex}
+  .mobile-menu{position:fixed;inset:64px 0 auto 0;background:#fff;padding:16px 24px 28px;display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 24px -16px rgba(74,31,42,.4);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .menu-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu a{font-size:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a[aria-current]{font-weight:500}
+  .hero{gap:32px}
+  .hero h1{font-size:40px;line-height:48px}
+  .hero .photo{padding:0 24px}
+  .options .inner{flex-direction:column;align-items:stretch;gap:40px}
+  .pills-box{flex:none;width:100%;max-width:500px;align-self:center}
+  .topics ul{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .topics li:nth-child(3){border-inline-start:0}
+  .contact .inner{flex-direction:column;align-items:stretch;gap:32px}
+  .form{flex:none;width:100%;max-width:520px}
+}
+@media (min-width:1025px){.mobile-menu{display:none}}
+@media (max-width:760px){
+  :root{--pad:20px}
+  .title{font-size:34px;line-height:44px}
+  .hero{flex-direction:column;align-items:stretch;gap:36px;padding-top:32px;padding-bottom:48px}
+  .hero .text,.hero .photo{flex:none}
+  .hero .text{gap:20px}
+  .hero .eyebrow{font-size:18px;line-height:28px}
+  .hero .lead{font-size:16px;line-height:26px;max-width:none}
+  .hero .btn-primary{align-self:stretch}
+  .hero .photo{aspect-ratio:350/250;padding:0 20px}
+  .options{padding:56px 0 64px}
+  .options .inner{gap:36px}
+  .options .text{gap:20px}
+  .options p{font-size:16px;line-height:26px}
+  .options .key{padding-inline-start:20px;font-size:20px;line-height:30px}
+  .pills-box{max-width:420px;width:97%}
+  .topics{padding-top:56px;padding-bottom:56px}
+  .topics .title span{display:block}
+  .topics .sub{font-size:16px;line-height:26px}
+  .topics ul{display:block;margin:28px 0 0}
+  .topics li{display:grid;grid-template-columns:84px 1fr;column-gap:20px;align-items:center;padding:0 0 24px}
+  .topics li + li{border-inline-start:0;border-top:1px solid #E6DCD6;padding-top:24px}
+  .topics li:last-child{padding-bottom:0}
+  .topics svg{width:84px;height:84px;margin:0}
+  .topics h3{font-size:20px;line-height:30px}
+  .topics li p{margin-top:4px}
+  .contact{padding:56px 0}
+  .contact h2{font-size:44px;line-height:54px}
+  .contact .text{gap:16px}
+  .contact .text p{font-size:18px;line-height:28px}
+  .form{max-width:none;padding:28px 24px}
+  .footer .cols{flex-direction:column}
+}
+@media (max-width:374px){
+  .title{font-size:30px;line-height:40px}
+  .hero h1{font-size:36px;line-height:44px}
+  .contact h2{font-size:38px;line-height:48px}
+  .form{padding:24px 16px}
+  .kind span{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="bar">
+    <a class="logo" href="index.html">מוכנים לכיתה א׳</a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="alef.html">אָלֶף</a>
+      <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+      <a href="lectures.html" aria-current="page">הרצאות להורים</a>
+      <a href="about.html">נעים להכיר</a>
+    </nav>
+    <a class="btn-outline" href="#contact"><span>בואו נדבר</span><img src="assets/arrow24.svg" width="24" height="24" alt=""></a>
+    <button class="menu-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="תפריט נייד">
+    <a href="alef.html">אָלֶף</a>
+    <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+    <a href="lectures.html" aria-current="page">הרצאות להורים</a>
+    <a href="about.html">נעים להכיר</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="text">
+      <p class="eyebrow">הרצאות להורים</p>
+      <h1>הכנה לכיתה א׳ –<br>מה באמת צריך<br>ולמי זה מתאים</h1>
+      <p class="lead">המעבר לכיתה א׳ הוא שלב מרגש, ויחד איתו מגיעות הרבה שאלות וחששות: האם הילד מוכן רגשית? האם הוא מוכן מבחינה לימודית וקוגניטיבית?</p>
+      <a class="btn-primary" href="#contact">לתיאום הרצאה</a>
+    </div>
+    <div class="photo"><img src="assets/lectures.jpg" width="1316" height="789" alt="מיכל בשיחת וידאו עם הורים"></div>
+  </section>
+
+  <section class="options">
+    <div class="wrap inner">
+      <div class="text">
+        <h2 class="title">כל כך הרבה אפשרויות,<br>אז מה באמת נכון?</h2>
+        <p>גן חובה אמור ללמד סל מוגדר של מיומנויות וידע לקראת הכניסה לבית הספר. בפועל, כל גן מספק מעטפת אחרת, וכל ילד מפיק מהגן משהו אחר.</p>
+        <p class="key">גם כשהגן מלמד הכול,<br>לא בטוח שהילד קלט הכול.</p>
+        <p>הפערים האלה הביאו לצמיחת שוק שלם של חוגים, מורים פרטיים, חוברות ואפליקציות. השוק מוצף באפשרויות ומציף גם את ההורים, שנשארים מבולבלים.</p>
+      </div>
+      <div class="pills-box" aria-hidden="true">
+        <div class="pills">
+          <span style="--x:82.5;--y:22.1;--r:9deg;background:var(--ink);color:#fff">חוגים</span>
+          <span style="--x:37.3;--y:38.8;--r:-7deg;background:var(--lavender)">מורים פרטיים</span>
+          <span style="--x:67.4;--y:70.2;--r:-5deg;background:var(--sage)">אפליקציות</span>
+          <span style="--x:21.2;--y:79.9;--r:7deg;background:var(--peach)">חוברות</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topics wrap">
+    <h2 class="title"><span>בהרצאה</span> <span>אני עושה סדר:</span></h2>
+    <p class="sub">מה כדאי ולמי, מה מתאים לכם ומה מתאים לילד שלכם, על מה אסור לוותר ולמה לא כדאי להיכנס.</p>
+    <ul>
+      <li>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#C3C6DE"><path transform="translate(9 10)" d="M60 32C49 23 31 21 13 24V91C31 88 49 90 60 99C71 90 89 88 107 91V24C89 21 71 23 60 32Z"/></g><g fill="none" stroke="#4A1F2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M60 32C49 23 31 21 13 24V91C31 88 49 90 60 99C71 90 89 88 107 91V24C89 21 71 23 60 32Z"/><path d="M60 32V99M26 42C34 41 41 42 47 44M26 57C34 56 41 57 47 59M94 42C86 41 79 42 73 44M94 57C86 56 79 57 73 59"/></g></svg>
+        <div><h3>מה באמת צריך לדעת?</h3><p>מה כולל סל המיומנויות לקראת כיתה א׳, לפי תוכניות הלימודים של משרד החינוך</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#C3C6DE"><rect x="34" y="26" width="70" height="88" rx="8"/></g><g fill="none" stroke="#4A1F2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="14" width="70" height="88" rx="8"/><path d="M66 36L71 41L80 31M66 58L71 63L80 53M66 80L71 85L80 75M36 36H54M36 58H54M36 80H54"/></g></svg>
+        <div><h3>איך יודעים שהילד מוכן?</h3><p>איך נראה ילד שמגיע לרף, ומה אפשר לבדוק בבית</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#C3C6DE"><circle cx="66" cy="60" r="40"/></g><g fill="none" stroke="#4A1F2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M58 104V52M58 66C58 46 44 34 22 34C22 54 36 66 58 66ZM58 52C58 32 72 18 94 18C94 40 80 52 58 52ZM34 104H82"/></g></svg>
+        <div><h3>למידה בלי לחץ</h3><p>ממה כדאי להימנע: מירוץ, למידה שמקדימה את בית הספר, ולחץ</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#C3C6DE"><path d="M50 48H100A8 8 0 0 1 108 56V88A8 8 0 0 1 100 96H96V110L80 96H50A8 8 0 0 1 42 88V56A8 8 0 0 1 50 48Z"/></g><g fill="none" stroke="#4A1F2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18H82A8 8 0 0 1 90 26V64A8 8 0 0 1 82 72H46L28 88V72H22A8 8 0 0 1 14 64V26A8 8 0 0 1 22 18ZM32 38H72M46 53H72"/></g></svg>
+        <div><h3>מתי כדאי לקבל עזרה?</h3><p>האם כל ילד צריך הכנה, ומתי פער מצריך פנייה לאיש מקצוע</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="c-title">
+    <div class="wrap inner">
+      <div class="text">
+        <h2 id="c-title"><span>ההרצאה מתאימה</span> <span>להורים לילדים</span> <span>בגן חובה.</span></h2>
+        <p>אפשר להזמין אותה לקבוצה, ואפשר גם לקבוע שיחה אישית.</p>
+      </div>
+      <form class="form" id="lead-form" aria-labelledby="f-title" novalidate>
+        <p class="form-title" id="f-title">השאירו פרטים ואחזור אליכם</p>
+        <fieldset class="kind" aria-labelledby="f-title">
+          <label><input type="radio" id="k-group" name="kind" value="הרצאה קבוצתית" checked><span>הרצאה קבוצתית</span></label>
+          <label><input type="radio" id="k-personal" name="kind" value="שיחה אישית"><span>שיחה אישית</span></label>
+        </fieldset>
+        <input class="field" id="f-name" name="name" type="text" placeholder="שם" autocomplete="name" required aria-label="שם">
+        <input class="field" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" required aria-label="טלפון" dir="rtl">
+        <p class="form-msg" role="alert" aria-live="polite"></p>
+        <button class="btn-primary" type="submit">לתיאום הרצאה</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap cols">
+    <div class="col brand">
+      <strong>מוכנים לכיתה א׳</strong>
+      <span>© 2026 מיכל וולף</span>
+    </div>
+    <div class="col">
+      <strong>המסלולים</strong>
+      <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+      <a href="alef.html">אָלֶף, האפליקציה</a>
+      <a href="lectures.html">הרצאות להורים</a>
+      <a href="about.html">נעים להכיר</a>
+    </div>
+    <div class="col">
+      <strong>דברו איתי</strong>
+      <span>[טלפון] · [מייל]</span>
+      <span>[אינסטגרם]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.querySelector('.header');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var toggle=document.querySelector('.menu-toggle');
+  toggle.addEventListener('click',function(){
+    var open=document.body.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded',open);
+    toggle.setAttribute('aria-label',open?'סגירת תפריט':'פתיחת תפריט');
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')})});
+
+  // Lead form. TODO before launch: send the details to the address Michal gives.
+  // Until then the form says plainly that nothing was sent.
+  var form=document.getElementById('lead-form'), msg=form.querySelector('.form-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.elements.name.value.trim(), phone=form.elements.phone.value.replace(/[\s-]/g,'');
+    var okPhone=/^(\+972|0)\d{8,9}$/.test(phone);
+    form.elements.name.setAttribute('aria-invalid',!name);
+    form.elements.phone.setAttribute('aria-invalid',!okPhone);
+    if(!name){msg.textContent='נשמח לדעת איך קוראים לכם';form.elements.name.focus();return}
+    if(!okPhone){msg.textContent='נראה שמספר הטלפון לא מלא';form.elements.phone.focus();return}
+    msg.textContent='הטופס עדיין לא פעיל, והפרטים לא נשלחו.';
+  });
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
