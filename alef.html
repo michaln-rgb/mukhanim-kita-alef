@@ -113,7 +113,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .panel .meter i{flex:1;height:12px;border-radius:6px;background:#EEE5E2;transition:background .5s}
 .one .meter i:nth-child(1){background:var(--green)}
 .two .meter i:nth-child(2){background:var(--orange)}
-.fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .45s .12s}
+.fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s cubic-bezier(.4,0,.2,1),opacity .5s}
+.stage.still *{transition:none!important}
 .fold > div{overflow:hidden;min-height:0}
 .one .fold-1,.two .fold-2,.how .fold-3{grid-template-rows:1fr;opacity:1}
 .row{margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--beige);border-radius:8px;padding:12px;border:2px solid transparent;transition:border-color .3s}
@@ -431,32 +432,41 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   // Buttons whose address is not known yet: do nothing on click
   document.querySelectorAll('[data-pending]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
 
-  // Parents screen animation: loops only while it is on screen
+  // Parents screen animation: starts with the first skill already in the card,
+  // and folds back to that same state before each loop, so the card never jumps
   var stage=document.getElementById('stage'), count=document.getElementById('count'),
       pill=document.getElementById('pill'), tap=document.getElementById('tap'), timers=[];
   function show(states,n){stage.className='stage '+states;count.textContent=n+' מתוך 21 מיומנויות נבדקו'}
-  function stop(){timers.forEach(clearTimeout);timers=[]}
   function at(ms,fn){timers.push(setTimeout(fn,ms))}
+  function reset(){
+    timers.forEach(clearTimeout);timers=[];
+    tap.className='tap';show('one still',1);
+    stage.offsetHeight; // apply the start state before transitions are back on
+    show('one',1);
+  }
   function play(){
-    stop();
-    tap.className='tap';show('',0);
-    at(1300,function(){show('one',1)});
-    at(3000,function(){show('one two',2)});
-    at(4900,function(){
+    timers=[];
+    at(1600,function(){show('one two',2)});
+    at(3600,function(){
       var p=pill.getBoundingClientRect(), s=stage.getBoundingClientRect();
       tap.style.left=p.left-s.left+p.width/2+'px';
       tap.style.top=p.top-s.top+p.height/2+'px';
       tap.classList.add('on');
     });
-    at(5700,function(){tap.classList.add('press')});
-    at(5900,function(){tap.classList.remove('press');show('one two sel',2)});
-    at(6150,function(){tap.classList.remove('on');show('one two sel how',2)});
-    at(13650,play);
+    at(4400,function(){tap.classList.add('press')});
+    at(4600,function(){tap.classList.remove('press');show('one two sel',2)});
+    at(4850,function(){tap.classList.remove('on');show('one two sel how',2)});
+    at(12800,function(){show('one two',2)});
+    at(13800,function(){show('one',1)});
+    at(14600,play);
   }
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    reset();
     new IntersectionObserver(function(entries){
-      if(entries[entries.length-1].isIntersecting)play();else stop();
-    },{threshold:.35}).observe(stage);
+      var e=entries[entries.length-1];
+      if(!e.isIntersecting)reset();
+      else if(e.intersectionRatio>=.35&&!timers.length)play();
+    },{threshold:[0,.35]}).observe(stage);
   }
 })();
 </script>
