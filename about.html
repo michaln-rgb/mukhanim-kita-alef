@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נעים להכיר · מוכנים לכיתה א׳</title>
+<meta name="description" content="מיכל וולף, מורה מחנכת ואמא לשניים. מה למדתי בדרך ובמה אני מאמינה.">
+<link rel="preload" href="assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/heebo-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/heebo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/heebo-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/heebo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/heebo-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/heebo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:800;src:url(assets/fonts/heebo-hebrew-800-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:800;src:url(assets/fonts/heebo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/heebo-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/heebo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;
+  --ink:#4A1F2A; --ink-80:rgba(74,31,42,.8); --muted:#6A4650;
+  --beige:#F8F3EC; --photo-bg:#F2ECE3; --line:#E9E0D3; --field-line:#E2D6C8;
+  --cream:#FBF6EF; --rose:#D9C9CE;
+  --peach:#F6B98E; --sage:#C9D3B4; --lavender:#C3C6DE;
+  --orange:#E8955F; --green:#8FA672; --purple:#8C8FBF;
+  --max:1184px; --pad:128px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);transition:box-shadow .25s}
+.header.scrolled{box-shadow:0 1px 0 var(--line)}
+.header .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;max-width:1440px;margin:0 auto}
+.logo{font-weight:700;font-size:22px;line-height:28px;white-space:nowrap}
+.nav{display:flex;gap:28px;font-size:16px}
+.nav a{position:relative;padding:4px 0}
+.nav a:hover{color:var(--muted)}
+.nav a[aria-current]{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.btn-outline,.btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
+.btn-outline{border:1px solid var(--ink);background:#fff}
+.btn-outline:hover{background:var(--beige)}
+.btn-solid{background:var(--peach);color:var(--ink);height:56px}
+.btn-solid:hover{background:#F3A979}
+.menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;right:0}
+.menu-toggle span::before{top:-7px}.menu-toggle span::after{top:7px}
+.menu-open .menu-toggle span{background:transparent}
+.menu-open .menu-toggle span::before{transform:translateY(7px) rotate(45deg)}
+.menu-open .menu-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* Page sections */
+.about-intro,.learned{padding-top:64px;padding-bottom:104px}
+.learned{background:var(--beige)}
+.split{display:flex;align-items:center;gap:80px}
+.split .text{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px}
+.title{font-weight:900;font-size:40px;line-height:56px}
+.title-row{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:16px}
+.title-row .role{font-weight:500;font-size:24px;line-height:48px}
+.copy{max-width:600px;font-size:18px;line-height:1.6;color:var(--muted)}
+.copy.spaced p + p{margin-top:1.6em}
+.photo{flex:0 1 480px;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--photo-bg)}
+.learned .photo{background:#fff}
+.photo img{width:100%;height:100%;object-fit:cover}
+.beliefs{padding-top:64px;padding-bottom:116px}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:112px;margin-top:24px}
+.columns h3{display:flex;align-items:center;gap:16px;font-weight:500;font-size:20px;line-height:28px;color:var(--muted)}
+.columns h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex-shrink:0}
+.columns p{font-size:16px;line-height:24px;color:var(--muted);margin-top:12px}
+
+/* Closing + form */
+.closing{background:var(--ink);color:var(--cream);padding:104px 0}
+.closing .inner{display:flex;align-items:center;justify-content:space-between;gap:64px}
+.closing .statement{width:606px;max-width:100%;display:flex;flex-direction:column;gap:32px}
+.closing h2{font-weight:700;font-size:72px;line-height:1.1}
+.form{width:431px;max-width:100%;display:flex;flex-direction:column;gap:56px}
+.form .body{display:flex;flex-direction:column;gap:40px;align-items:flex-start}
+.form .group{display:flex;flex-direction:column;gap:16px;width:100%}
+.fields{display:flex;gap:16px}
+.field{flex:1;min-width:0}
+.field input{width:100%;height:52px;border-radius:999px;border:1px solid var(--field-line);background:#fff;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);text-align:right}
+.field input::placeholder{color:var(--muted)}
+.field input:focus{outline:2px solid var(--peach);outline-offset:2px}
+.field input[aria-invalid="true"]{border-color:#C0392B}
+.interests{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:0}
+.chips{display:flex;gap:10px;flex-wrap:nowrap}
+.interests legend{float:right;font-weight:500;font-size:16px;color:var(--rose);margin-left:4px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--field-line);background:#fff;color:var(--ink);font-size:16px;cursor:pointer}
+.chip label::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip input:checked + label{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c)}
+.chip input:focus-visible + label{outline:2px solid var(--peach);outline-offset:2px}
+.form-msg{font-size:16px;color:var(--cream)}
+.form-msg:empty{display:none}
+.thanks{display:none;font-size:20px;line-height:1.6}
+.form.sent .body{display:none}
+.form.sent .thanks{display:block}
+
+/* Footer */
+.footer{background:var(--ink);color:var(--rose);border-top:1px solid rgba(251,246,239,.2)}
+.footer .cols{display:flex;justify-content:space-between;align-items:flex-start;padding-top:32px;padding-bottom:32px;gap:32px}
+.footer .col{display:flex;flex-direction:column;gap:8px;font-size:16px}
+.footer strong{color:var(--cream);font-weight:700}
+.footer .brand{gap:10px}
+.footer .brand strong{font-size:24px}
+.footer a:hover{color:var(--cream)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Responsive */
+@media (max-width:1280px){:root{--pad:64px}.columns{gap:64px}.split{gap:56px}}
+@media (max-width:1024px){
+  :root{--pad:40px}
+  .header .bar{padding:12px 24px}
+  .nav,.header .btn-outline{display:none}
+  .menu-toggle{display:flex}
+  .mobile-menu{position:fixed;inset:64px 0 auto 0;background:#fff;padding:16px 24px 28px;display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 24px -16px rgba(74,31,42,.4);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .menu-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu a{font-size:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a[aria-current]{font-weight:500}
+  .split{flex-direction:column;align-items:stretch;gap:32px}
+  .learned .split{flex-direction:column-reverse}
+  .photo{flex:none;width:100%;max-width:480px;align-self:center}
+  .columns{gap:40px}
+  .closing .inner{flex-direction:column;align-items:stretch}
+  .closing .statement,.form{width:100%}
+}
+@media (min-width:1025px){.mobile-menu{display:none}}
+@media (max-width:760px){
+  :root{--pad:20px}
+  .about-intro,.learned,.beliefs{padding-top:40px;padding-bottom:64px}
+  .title{font-size:34px;line-height:44px}
+  .title-row .role{font-size:20px;line-height:32px}
+  .columns{grid-template-columns:1fr;gap:32px}
+  .closing{padding:64px 0}
+  .closing h2{font-size:52px}
+  .form .body{gap:28px}
+  .fields{flex-direction:column}
+  .interests legend{float:none;width:100%;margin:0 0 10px}
+  .chips{gap:8px}
+  .chip label{padding:8px 12px}
+  .form .btn-solid{width:100%}
+  .footer .cols{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="bar">
+    <a class="logo" href="index.html">מוכנים לכיתה א׳</a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="index.html#tracks">אָלֶף</a>
+      <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+      <a href="index.html#tracks">הרצאות להורים</a>
+      <a href="about.html" aria-current="page">נעים להכיר</a>
+    </nav>
+    <a class="btn-outline" href="#contact"><span>בואו נדבר</span><img src="assets/arrow24.svg" width="24" height="24" alt=""></a>
+    <button class="menu-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="תפריט נייד">
+    <a href="index.html#tracks">אָלֶף</a>
+    <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+    <a href="index.html#tracks">הרצאות להורים</a>
+    <a href="about.html" aria-current="page">נעים להכיר</a>
+  </nav>
+</header>
+
+<main>
+  <section class="about-intro wrap">
+    <div class="split">
+      <div class="text">
+        <div class="title-row">
+          <h1 class="title">היי, אני מיכל.</h1>
+          <p class="role">מורה מחנכת ואמא לשניים.</p>
+        </div>
+        <div class="copy spaced">
+          <p>בעשור האחרון חינכתי כיתות א׳ עד ג׳, כתבתי תוכניות לימודים ובשנים האחרונות גם פיתחתי והעברתי תוכנית הכנה לכיתה א׳. מתוך הניסיון הזה אני מכירה מקרוב את מה שנדרש מילדים בתחילת דרכם בבית הספר.</p>
+          <p>כשהבת הגדולה שלי עלתה לכיתה א׳, חוויתי את המעבר הזה גם מהצד השני, עם כל השאלות, החששות וההתלבטויות שמלווים את ההורים בתקופה הזו.</p>
+        </div>
+      </div>
+      <!-- Reserved for a photo: put <img src="assets/..." width="960" height="960" alt="..."> inside -->
+      <div class="photo"></div>
+    </div>
+  </section>
+
+  <section class="learned" aria-labelledby="learned-title">
+    <div class="wrap split">
+      <!-- Reserved for a photo: put <img src="assets/..." width="960" height="960" alt="..."> inside -->
+      <div class="photo"></div>
+      <div class="text">
+        <h2 class="title" id="learned-title">מה למדתי בדרך</h2>
+        <div class="copy">
+          <p>את הפערים בין ילדים בתחילת כיתה א׳ ראיתי כבר כמחנכת. כשהתחלתי להעביר חוגי הכנה, הבנתי מה המקור שלהם: כל גן חושף את הילדים לתוכנית הלימודים במידה אחרת. יש גנים שמשקיעים בזה הרבה, ויש גנים שבהם הילדים כמעט לא פגשו חלק מהמיומנויות.</p>
+          <p>לכל ילד יש חוזקות ואתגרים, ולעתים האתגר נובע פשוט מהיעדר חשיפה. פער כזה שונה מפער שמקורו בקושי, וגם הדרך לעזור שונה.</p>
+          <p>הורים, בעיקר כשזה הילד הראשון שעולה לכיתה א׳, לא מכירים את הדרישות ולא יודעים מה נחשב רגיל בגיל הזה. כשהם מקבלים את התמונה המלאה, הם יכולים לתת לילד בדיוק את התמיכה שהוא צריך.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="beliefs wrap" aria-labelledby="beliefs-title">
+    <h2 class="title" id="beliefs-title">במה אני מאמינה</h2>
+    <div class="columns">
+      <div style="--c:var(--orange)">
+        <h3>ללמוד מתוך הנאה</h3>
+        <p>המפגש עם הלמידה צריך לעורר בילד סקרנות וחשק ללמוד. החיבור בין למידה, הנאה ומשחק יוצר מוטיבציה פנימית שמלווה את הילד גם בהמשך הדרך.</p>
+      </div>
+      <div style="--c:var(--green)">
+        <h3>כל ילד בקצב שלו</h3>
+        <p>הכנה לכיתה א׳ אינה מרוץ. המטרה היא להקנות לילד את המיומנויות הנדרשות, בלי להשוות אותו לאחרים ובלי להקדים את מה שילמד בבית הספר.</p>
+      </div>
+      <div style="--c:var(--purple)">
+        <h3>להתחיל בביטחון</h3>
+        <p>ילד שמגיע מוכן לכיתה א׳ ניגש למשימות בביטחון, עם דימוי עצמי חיובי ונכונות להתנסות, גם כשהוא פוגש משהו חדש.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="contact" aria-labelledby="c-title">
+    <div class="wrap inner">
+      <div class="statement">
+        <h2 id="c-title">שלוש דרכים להתחיל</h2>
+        <img src="assets/dots3.svg" width="112" height="28" alt="">
+      </div>
+
+      <form class="form" id="lead-form" aria-label="השארת פרטים" novalidate>
+        <div class="body">
+          <div class="group">
+            <div class="fields">
+              <div class="field"><label class="sr" for="f-name" hidden>שם</label><input id="f-name" name="name" type="text" placeholder="שם" autocomplete="name" required aria-label="שם"></div>
+              <div class="field"><label class="sr" for="f-phone" hidden>טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" required aria-label="טלפון" dir="rtl"></div>
+            </div>
+            <fieldset class="interests">
+              <legend>מה מעניין אתכם?</legend>
+              <div class="chips">
+              <span class="chip" style="--c:var(--orange);--bg:#FDEBDD"><input type="checkbox" id="i-course" name="interest" value="חוג"><label for="i-course">חוג</label></span>
+              <span class="chip" style="--c:var(--green);--bg:#EEF2E6"><input type="checkbox" id="i-alef" name="interest" value="אָלֶף"><label for="i-alef">אָלֶף</label></span>
+              <span class="chip" style="--c:var(--purple);--bg:#ECEDF6"><input type="checkbox" id="i-lecture" name="interest" value="הרצאה"><label for="i-lecture">הרצאה</label></span>
+              </div>
+            </fieldset>
+            <p class="form-msg" role="alert" aria-live="polite"></p>
+          </div>
+          <button class="btn-solid" type="submit"><span>בואו נדבר</span><img src="assets/arrow24.svg" width="24" height="24" alt=""></button>
+        </div>
+        <p class="thanks" role="status">תודה! קיבלתי את הפרטים ואחזור אליכם בהקדם.<br>מיכל</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap cols">
+    <div class="col brand">
+      <strong>מוכנים לכיתה א׳</strong>
+      <span>© 2026 מיכל וולף</span>
+    </div>
+    <div class="col">
+      <strong>המסלולים</strong>
+      <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+      <a href="index.html#tracks">אָלֶף, האפליקציה</a>
+      <a href="index.html#tracks">הרצאות להורים</a>
+      <a href="about.html">נעים להכיר</a>
+    </div>
+    <div class="col">
+      <strong>דברו איתי</strong>
+      <span>[טלפון] · [מייל]</span>
+      <span>[אינסטגרם]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.querySelector('.header');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var toggle=document.querySelector('.menu-toggle');
+  toggle.addEventListener('click',function(){
+    var open=document.body.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded',open);
+    toggle.setAttribute('aria-label',open?'סגירת תפריט':'פתיחת תפריט');
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')})});
+
+  // Lead form (preview only: no data is sent yet)
+  var form=document.getElementById('lead-form'), msg=form.querySelector('.form-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.name.value.trim(), phone=form.phone.value.replace(/[\s-]/g,'');
+    form.name.setAttribute('aria-invalid',!name);
+    var okPhone=/^(\+972|0)\d{8,9}$/.test(phone);
+    form.phone.setAttribute('aria-invalid',!okPhone);
+    if(!name){msg.textContent='נשמח לדעת איך קוראים לכם';form.name.focus();return}
+    if(!okPhone){msg.textContent='נראה שמספר הטלפון לא מלא';form.phone.focus();return}
+    msg.textContent='';
+    form.classList.add('sent');
+  });
+})();
+</script>
+</body>
+</html>
