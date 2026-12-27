@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אָלֶף, האפליקציה · מוכנים לכיתה א׳</title>
+<meta name="description" content="אפליקציה חינוכית להורים ולילדים לקראת כיתה א׳. הילדים משחקים, ואתם מקבלים תמונת מצב ברורה של המיומנויות שלהם.">
+<link rel="preload" href="assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/heebo-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/heebo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/heebo-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/heebo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/heebo-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/heebo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:800;src:url(assets/fonts/heebo-hebrew-800-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:800;src:url(assets/fonts/heebo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/heebo-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/heebo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;
+  --ink:#4A1F2A; --ink-80:rgba(74,31,42,.8); --muted:#6A4650;
+  --beige:#F8F3EC; --photo-bg:#F2ECE3; --line:#E9E0D3; --field-line:#E2D6C8;
+  --cream:#FBF6EF; --rose:#D9C9CE;
+  --peach:#F6B98E; --sage:#C9D3B4; --lavender:#C3C6DE;
+  --orange:#E8955F; --green:#8FA672; --purple:#8C8FBF;
+  --max:1184px; --pad:128px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);transition:box-shadow .25s}
+.header.scrolled{box-shadow:0 1px 0 var(--line)}
+.header .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;max-width:1440px;margin:0 auto}
+.logo{font-weight:700;font-size:22px;line-height:28px;white-space:nowrap}
+.nav{display:flex;gap:28px;font-size:16px}
+.nav a{position:relative;padding:4px 0}
+.nav a:hover{color:var(--muted)}
+.nav a[aria-current]{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.btn-outline,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
+.btn-outline{border:1px solid var(--ink);background:#fff}
+.btn-outline:hover{background:var(--beige)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--muted)}
+.btn-primary,.btn-tall{height:56px}
+.menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;right:0}
+.menu-toggle span::before{top:-7px}.menu-toggle span::after{top:7px}
+.menu-open .menu-toggle span{background:transparent}
+.menu-open .menu-toggle span::before{transform:translateY(7px) rotate(45deg)}
+.menu-open .menu-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* Shared */
+.title{font-weight:900;font-size:40px;line-height:56px;text-wrap:pretty}
+.world-thumbs img,.worlds-grid img,.row img{border-radius:8px}
+
+/* Abstract phone */
+.phone{--w:234px;position:absolute;width:var(--w);padding:calc(var(--w)*.028);border-radius:calc(var(--w)*.16);background:var(--ink);box-shadow:0 16px 36px rgba(74,31,42,.2)}
+.phone .screen{position:relative;aspect-ratio:656/1345;border-radius:calc(var(--w)*.133);overflow:hidden}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone .island{position:absolute;left:38%;top:3.2%;width:24%;height:2.8%;border-radius:99px;background:var(--ink)}
+
+/* Hero */
+.hero{display:flex;align-items:center;gap:72px;padding-top:48px;padding-bottom:88px}
+.hero .text{flex:552 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero .eyebrow{font-weight:500;font-size:20px;line-height:28px}
+.hero h1{font-weight:900;font-size:56px;line-height:64px}
+.hero .lead{max-width:480px;font-size:16px;line-height:24px;color:var(--muted)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:8px}
+.phones-box{flex:560 1 0;min-width:0;container-type:inline-size}
+.phones{position:relative;aspect-ratio:560/600}
+.phones .back{--w:calc(224/560*100cqw);left:7.1%;top:16%}
+.phones .front{--w:calc(254/560*100cqw);left:45.2%;top:3.6%}
+
+/* Numbers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:32px 0;border-top:1px solid #EEE5E2;border-bottom:1px solid #EEE5E2;list-style:none;text-align:center}
+.stats strong{display:block;font-weight:900;font-size:48px;line-height:64px}
+.stats span{display:block;font-weight:500;font-size:18px;line-height:26px;color:var(--muted)}
+
+/* Worlds */
+.worlds{padding-top:88px;padding-bottom:104px}
+.worlds p{margin-top:12px;font-size:16px;line-height:24px;color:var(--muted)}
+.worlds-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:40px;list-style:none;text-align:center;font-weight:500;font-size:16px;line-height:24px}
+.worlds-grid img{width:100%;height:auto;aspect-ratio:1;margin-bottom:12px}
+
+/* For parents */
+.parents{background:var(--beige);padding:88px 0}
+.parents .inner{display:flex;align-items:center;gap:72px}
+.parents .text{flex:472 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.parents .text p{font-size:18px;line-height:29px;color:var(--muted)}
+.dots{list-style:none;display:flex;flex-direction:column;gap:12px;font-weight:500;font-size:18px;line-height:28px}
+.dots li{display:flex;align-items:center;gap:12px}
+.dots li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--green);flex:none}
+
+/* Parents screen animation: classes one, two, sel, how are added in turn */
+.stage{position:relative;flex:640 1 0;min-width:0;height:570px}
+.stage .phone{left:4px;top:4px}
+.stage .screen img{transition:opacity .7s}
+.stage .screen img + img{opacity:0}
+.stage.two .screen img + img{opacity:1}
+.panel{position:absolute;right:0;top:44px;width:440px;max-width:72%;background:#fff;border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(74,31,42,.15)}
+.panel h3{font-weight:700;font-size:22px;line-height:30px;margin-bottom:2px}
+.panel .count{font-size:16px;line-height:24px;color:var(--muted)}
+.panel .meter{display:flex;gap:4px;margin-top:16px}
+.panel .meter i{flex:1;height:12px;border-radius:6px;background:#EEE5E2;transition:background .5s}
+.one .meter i:nth-child(1){background:var(--green)}
+.two .meter i:nth-child(2){background:var(--orange)}
+.fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .45s .12s}
+.fold > div{overflow:hidden;min-height:0}
+.one .fold-1,.two .fold-2,.how .fold-3{grid-template-rows:1fr;opacity:1}
+.row{margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--beige);border-radius:8px;padding:12px;border:2px solid transparent;transition:border-color .3s}
+.sel .fold-2 .row{border-color:var(--peach)}
+.row img{width:48px;height:48px;flex:none}
+.row div{flex:1;min-width:0;font-weight:500;font-size:16px;line-height:24px}
+.row small{display:block;font-weight:400;font-size:14px;line-height:20px;color:var(--muted)}
+.row span{font-weight:500;font-size:14px;line-height:20px;padding:4px 12px;border-radius:99px;background:#DDE6CC;color:#3F5526}
+.fold-2 .row span{background:#FBD9C0;color:#7A3E12}
+.tip{margin-top:16px;background:var(--peach);border-radius:8px;padding:16px;font-size:16px;line-height:24px}
+.tip b{display:block;font-size:20px;line-height:28px;margin-bottom:6px}
+.words{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}
+.words p{display:flex;gap:4px;align-items:center;font-weight:900;font-size:20px}
+.words i{font-style:normal;background:#fff;border-radius:8px;padding:4px 12px;font-size:18px;line-height:28px;font-weight:700;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.words em{font-style:normal;margin-inline-start:6px;opacity:0;transition:opacity .3s}
+.how .words i,.how .words em{opacity:1;transform:none;transition-delay:calc(.7s + var(--d)*.28s)}
+.tap{position:absolute;left:60%;top:95%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(246,185,142,.65);border:3px solid #fff;box-shadow:0 2px 10px rgba(74,31,42,.35);opacity:0;pointer-events:none;transition:left .6s ease,top .6s ease,opacity .3s,scale .18s}
+.tap.on{opacity:1}
+.tap.press{scale:.7}
+
+/* Screen time with value */
+.values{padding-top:88px;padding-bottom:88px}
+.values-grid{display:flex;margin-top:32px}
+.value{flex:1 1 0;box-sizing:content-box;padding-inline:48px}
+.value:first-child{padding-inline-start:0}
+.value:last-child{padding-inline-end:0}
+.value + .value{border-inline-start:1px solid #E6DCD6}
+.value svg{display:block;width:136px;height:136px;margin-bottom:12px}
+.value h3{font-weight:700;font-size:28px;line-height:40px}
+.value p{margin-top:8px;font-size:18px;line-height:28px;color:var(--muted)}
+
+/* Sign up */
+.signup{background:var(--sage);padding:88px 0;scroll-margin-top:80px}
+.signup .inner{display:flex;align-items:center;gap:96px}
+.signup .text{flex:656 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.signup h2{font-weight:900;font-size:72px;line-height:84px}
+.signup .text p{font-weight:500;font-size:20px;line-height:30px}
+.world-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,96px));gap:12px;margin-top:16px}
+.world-thumbs img{height:auto;aspect-ratio:1}
+.offer{flex:0 0 432px;background:#fff;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:20px;box-shadow:0 12px 32px rgba(74,31,42,.12)}
+.offer .label{font-weight:500;font-size:18px;line-height:26px;color:var(--muted)}
+.offer .price{font-weight:900;font-size:72px;line-height:88px}
+.offer .term{font-weight:500;font-size:18px;line-height:26px}
+.offer ul{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:28px}
+.offer li{display:flex;align-items:center;gap:12px}
+.offer li svg{width:24px;height:24px;flex:none}
+
+/* Footer */
+.footer{background:var(--sage);border-top:1px solid var(--ink)}
+.footer .cols{display:flex;justify-content:space-between;align-items:flex-start;padding-top:32px;padding-bottom:32px;gap:32px}
+.footer .col{display:flex;flex-direction:column;gap:8px;font-size:16px}
+.footer strong{font-weight:700}
+.footer .brand{gap:10px}
+.footer .brand strong{font-size:24px}
+.footer a:hover{color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Responsive */
+@media (max-width:1280px){
+  :root{--pad:64px}
+  .hero,.parents .inner{gap:56px}
+  .hero h1{font-size:48px;line-height:56px}
+  .value{padding-inline:32px}
+  .signup .inner{gap:56px}
+  .signup h2{font-size:56px;line-height:68px}
+}
+@media (max-width:1024px){
+  :root{--pad:40px}
+  .header .bar{padding:12px 24px}
+  .nav,.header .btn-outline{display:none}
+  .menu-toggle{display:flex}
+  .mobile-menu{position:fixed;inset:64px 0 auto 0;background:#fff;padding:16px 24px 28px;display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 24px -16px rgba(74,31,42,.4);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .menu-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu a{font-size:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a[aria-current]{font-weight:500}
+  .hero{gap:32px}
+  .hero h1{font-size:40px;line-height:48px}
+  .worlds-grid{grid-template-columns:repeat(3,1fr)}
+  .parents .inner{flex-direction:column;align-items:stretch;gap:40px}
+  .stage{flex:none;width:100%;max-width:640px;align-self:center}
+  .value{padding-inline:24px}
+  .signup .inner{flex-direction:column;align-items:stretch;gap:40px}
+  .offer{flex:none;width:100%;max-width:520px}
+}
+@media (min-width:1025px){.mobile-menu{display:none}}
+@media (max-width:760px){
+  :root{--pad:20px}
+  .title{font-size:34px;line-height:44px}
+  .hero{flex-direction:column;align-items:stretch;padding-top:32px;padding-bottom:48px}
+  .hero .text,.phones-box{flex:none}
+  .hero .text{gap:20px}
+  .hero .eyebrow{font-size:18px;line-height:28px}
+  .hero .lead{line-height:26px;max-width:none}
+  .hero .actions{flex-direction:column;gap:12px}
+  .phones-box{width:100%;max-width:440px;align-self:center}
+  .stats{padding:20px 0}
+  .stats strong{font-size:32px;line-height:40px}
+  .stats span{font-size:14px;line-height:20px}
+  .worlds{padding-top:56px;padding-bottom:64px}
+  .worlds p{line-height:26px}
+  .worlds-grid{grid-template-columns:repeat(2,1fr);gap:24px 16px;margin-top:32px}
+  .parents{padding:56px 0 64px}
+  .parents .text{gap:20px}
+  .parents .text p{font-size:16px;line-height:26px}
+  .values{padding-top:56px;padding-bottom:56px}
+  .values-grid{flex-direction:column;margin-top:24px}
+  .value{flex:none;display:grid;grid-template-columns:96px 1fr;column-gap:20px;align-content:center;padding:0 0 24px}
+  .value + .value{border-inline-start:0;border-top:1px solid #E6DCD6;padding-top:24px}
+  .value:last-child{padding-bottom:0}
+  .value svg{width:96px;height:96px;margin:0;grid-row:1/3}
+  .value h3{font-size:22px;line-height:30px;align-self:end}
+  .value p{margin-top:4px;font-size:16px;line-height:24px}
+  .signup{padding:56px 0}
+  .signup h2{font-size:44px;line-height:54px}
+  .signup .text{gap:20px}
+  .signup .text p{font-size:18px;line-height:28px}
+  .world-thumbs{gap:8px;margin-top:4px}
+  .offer{max-width:none;padding:28px 24px}
+  .offer .price{font-size:64px;line-height:76px}
+  .footer .cols{flex-direction:column}
+}
+@media (max-width:560px){
+  .stage{height:650px}
+  .stage .phone{--w:196px;left:calc(50% - 98px);top:0}
+  .panel{top:150px;width:100%;max-width:none;padding:20px 18px}
+  .row{gap:10px;padding:10px}
+  .row div{font-size:15px}
+  .row span{font-size:13px;padding:4px 10px}
+}
+@media (max-width:380px){.stage{height:700px}}
+@media (max-width:356px){.stage{height:790px}}
+</style>
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="bar">
+    <a class="logo" href="index.html">מוכנים לכיתה א׳</a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="alef.html" aria-current="page">אָלֶף</a>
+      <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+      <a href="index.html#tracks">הרצאות להורים</a>
+      <a href="about.html">נעים להכיר</a>
+    </nav>
+    <a class="btn-outline" href="index.html#contact"><span>בואו נדבר</span><img src="assets/arrow24.svg" width="24" height="24" alt=""></a>
+    <button class="menu-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="תפריט נייד">
+    <a href="alef.html" aria-current="page">אָלֶף</a>
+    <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+    <a href="index.html#tracks">הרצאות להורים</a>
+    <a href="about.html">נעים להכיר</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="text">
+      <p class="eyebrow">אָלֶף, האפליקציה</p>
+      <h1>הילדים משחקים.<br>אתם יודעים במה להתמקד.</h1>
+      <p class="lead">אפליקציה חינוכית להורים ולילדים לקראת כיתה א׳. הילדים יוצאים למסע של משחק ולמידה, ואתם מקבלים תמונת מצב ברורה של המיומנויות שלהם.</p>
+      <div class="actions">
+        <!-- TODO before launch: replace href="#" with the real sign-up and login addresses -->
+        <a class="btn-primary" href="#" data-pending="signup">להרשמה לאפליקציה</a>
+        <a class="btn-outline btn-tall" href="#" data-pending="login">כניסה לאפליקציה</a>
+      </div>
+    </div>
+    <div class="phones-box">
+      <div class="phones" role="img" aria-label="שני מסכים מהאפליקציה: מסלול המשחקים בעולם הצלילים ובעולם המספרים">
+        <div class="phone back"><div class="screen"><img src="assets/alef/screen-numbers.jpg" width="656" height="1345" alt=""><i class="island"></i></div></div>
+        <div class="phone front"><div class="screen"><img src="assets/alef/screen-sounds.jpg" width="656" height="1345" alt=""><i class="island"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="stats">
+      <li><strong>6</strong><span>עולמות תוכן</span></li>
+      <li><strong>40</strong><span>משחקים שונים</span></li>
+      <li><strong>21</strong><span>מיומנויות למעקב</span></li>
+    </ul>
+  </div>
+
+  <section class="worlds wrap">
+    <h2 class="title">שישה עולמות לגלות, דרך אחת ללמוד</h2>
+    <p>הילדים בוחרים עולם, יוצאים למסלול משלהם ומתקדמים ממשחק למשחק, בליווי שמע בעברית.</p>
+    <ul class="worlds-grid">
+      <li><img src="assets/alef/world-sounds.jpg" width="342" height="342" alt="" loading="lazy">עולם הצלילים</li>
+      <li><img src="assets/alef/world-numbers.jpg" width="342" height="342" alt="" loading="lazy">עולם המספרים</li>
+      <li><img src="assets/alef/world-letters.jpg" width="342" height="342" alt="" loading="lazy">עולם האותיות</li>
+      <li><img src="assets/alef/world-detectives.jpg" width="342" height="342" alt="" loading="lazy">עולם הבלשים</li>
+      <li><img src="assets/alef/world-vocabulary.jpg" width="342" height="342" alt="" loading="lazy">אוצר מילים</li>
+      <li><img src="assets/alef/world-writing.jpg" width="342" height="342" alt="" loading="lazy">מתחילים לכתוב</li>
+    </ul>
+  </section>
+
+  <section class="parents">
+    <div class="wrap inner">
+      <div class="text">
+        <h2 class="title">בזמן שהם משחקים, אתם מקבלים תמונת מצב.</h2>
+        <p>מסך ההורים מרכז את המיומנויות הנדרשות לקראת כיתה א׳ ועוזר להבין במה הילדים כבר שולטים ובמה כדאי להתמקד.</p>
+        <ul class="dots">
+          <li>אילו מיומנויות כבר נבדקו</li>
+          <li>במה הילד כבר שולט</li>
+          <li>מה כדאי להמשיך ולתרגל</li>
+          <li>מדריך להורים</li>
+        </ul>
+      </div>
+      <!-- Without JavaScript the final state is shown -->
+      <div class="stage one two sel how" id="stage" role="img" aria-label="הדגמה של מסך ההורים: 2 מתוך 21 מיומנויות נבדקו, באחת הילד שולט, ובאחת צריך עוד תרגול ומופיע הסבר איך מתרגלים">
+        <div class="phone"><div class="screen"><img src="assets/alef/screen-numbers.jpg" width="656" height="1345" alt=""><img src="assets/alef/screen-sounds.jpg" width="656" height="1345" alt=""><i class="island"></i></div></div>
+        <div class="panel">
+          <h3>תמונת המצב להורים</h3>
+          <div class="count" id="count">2 מתוך 21 מיומנויות נבדקו</div>
+          <div class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fold fold-1"><div><div class="row"><img src="assets/alef/world-numbers.jpg" width="48" height="48" alt=""><div>זיהוי וייצוג כמויות<small>עולם המספרים</small></div><span>שולט</span></div></div></div>
+          <div class="fold fold-2"><div><div class="row"><img src="assets/alef/world-sounds.jpg" width="48" height="48" alt=""><div>מילים ארוכות מול קצרות<small>עולם הצלילים</small></div><span id="pill">צריך עוד תרגול</span></div></div></div>
+          <div class="fold fold-3"><div><div class="tip"><b>איך מתרגלים</b>נסו לפרק את המילים לצלילים ולספור כל צליל עם האצבעות.<div class="words"><p><i style="--d:0">פי</i><i style="--d:1">ל</i><em style="--d:2">2</em></p><p><i style="--d:4">נ</i><i style="--d:5">מ</i><i style="--d:6">לה</i><em style="--d:7">3</em></p></div></div></div></div>
+        </div>
+        <div class="tap" id="tap"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values wrap">
+    <h2 class="title">זמן מסך עם ערך</h2>
+    <div class="values-grid">
+      <div class="value">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 34C50 26 34 24 18 27V86C34 83 50 85 60 93C70 85 86 83 102 86V27C86 24 70 26 60 34Z" transform="translate(8 9)" fill="#F6B98E"/><g fill="none" stroke="#4A1F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 34C50 26 34 24 18 27V86C34 83 50 85 60 93C70 85 86 83 102 86V27C86 24 70 26 60 34Z"/><path d="M60 34V93M30 42c7-1 13 0 18 2M30 55c7-1 13 0 18 2M72 44c5-2 11-3 18-2M72 57c5-2 11-3 18-2"/></g></svg>
+        <h3>תוכן חינוכי</h3>
+        <p>תרגול מיומנויות לקראת כיתה א׳</p>
+      </div>
+      <div class="value">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="66" cy="66" r="36" fill="#C9D3B4"/><g fill="none" stroke="#4A1F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 68V58a35 35 0 0 1 70 0v10"/><rect x="17" y="66" width="17" height="30" rx="8"/><rect x="86" y="66" width="17" height="30" rx="8"/><path d="M48 62v14M56 54v30M64 60v18M72 65v8"/></g></svg>
+        <h3>משחק עצמאי</h3>
+        <p>בליווי שמע והנחיות בעברית</p>
+      </div>
+      <div class="value">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="24" y="34" width="88" height="66" rx="8" fill="#C3C6DE"/><g fill="none" stroke="#4A1F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="24" width="88" height="66" rx="8"/><path d="M15 40H103M24 32h.1M32 32h.1M40 32h.1"/><rect x="42" y="52" width="34" height="26" rx="4"/><path d="M36 84L82 46"/></g></svg>
+        <h3>ללא פרסומות</h3>
+        <p>חוויה שמתמקדת במשחק ובלמידה</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="signup">
+    <div class="wrap inner">
+      <div class="text">
+        <h2>מוכנים לצאת למסע עם אָלֶף?</h2>
+        <p>כל עולמות התוכן, המשחקים ומסך ההורים באפליקציה אחת.</p>
+        <div class="world-thumbs">
+          <img src="assets/alef/world-sounds.jpg" width="342" height="342" alt="" loading="lazy">
+          <img src="assets/alef/world-numbers.jpg" width="342" height="342" alt="" loading="lazy">
+          <img src="assets/alef/world-letters.jpg" width="342" height="342" alt="" loading="lazy">
+          <img src="assets/alef/world-detectives.jpg" width="342" height="342" alt="" loading="lazy">
+          <img src="assets/alef/world-vocabulary.jpg" width="342" height="342" alt="" loading="lazy">
+          <img src="assets/alef/world-writing.jpg" width="342" height="342" alt="" loading="lazy">
+        </div>
+      </div>
+      <div class="offer">
+        <div>
+          <p class="label">מחיר הגישה לאפליקציה</p>
+          <p class="price">79&nbsp;₪</p>
+          <p class="term">לשנה, לילד אחד</p>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C9D3B4"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#4A1F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>6 עולמות תוכן</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C9D3B4"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#4A1F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>40 משחקים שונים</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C9D3B4"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#4A1F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>מסך הורים עם 21 מיומנויות למעקב</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C9D3B4"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#4A1F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ללא פרסומות</li>
+        </ul>
+        <a class="btn-primary" href="#" data-pending="signup">להרשמה לאפליקציה</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap cols">
+    <div class="col brand">
+      <strong>מוכנים לכיתה א׳</strong>
+      <span>© 2026 מיכל וולף</span>
+    </div>
+    <div class="col">
+      <strong>המסלולים</strong>
+      <a href="index.html#tracks">חוג הכנה לכיתה א׳</a>
+      <a href="alef.html">אָלֶף, האפליקציה</a>
+      <a href="index.html#tracks">הרצאות להורים</a>
+      <a href="about.html">נעים להכיר</a>
+    </div>
+    <div class="col">
+      <strong>דברו איתי</strong>
+      <span>[טלפון] · [מייל]</span>
+      <span>[אינסטגרם]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.querySelector('.header');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var toggle=document.querySelector('.menu-toggle');
+  toggle.addEventListener('click',function(){
+    var open=document.body.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded',open);
+    toggle.setAttribute('aria-label',open?'סגירת תפריט':'פתיחת תפריט');
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')})});
+
+  // Buttons whose address is not known yet: do nothing on click
+  document.querySelectorAll('[data-pending]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+
+  // Parents screen animation: loops only while it is on screen
+  var stage=document.getElementById('stage'), count=document.getElementById('count'),
+      pill=document.getElementById('pill'), tap=document.getElementById('tap'), timers=[];
+  function show(states,n){stage.className='stage '+states;count.textContent=n+' מתוך 21 מיומנויות נבדקו'}
+  function stop(){timers.forEach(clearTimeout);timers=[]}
+  function at(ms,fn){timers.push(setTimeout(fn,ms))}
+  function play(){
+    stop();
+    tap.className='tap';show('',0);
+    at(1300,function(){show('one',1)});
+    at(3000,function(){show('one two',2)});
+    at(4900,function(){
+      var p=pill.getBoundingClientRect(), s=stage.getBoundingClientRect();
+      tap.style.left=p.left-s.left+p.width/2+'px';
+      tap.style.top=p.top-s.top+p.height/2+'px';
+      tap.classList.add('on');
+    });
+    at(5700,function(){tap.classList.add('press')});
+    at(5900,function(){tap.classList.remove('press');show('one two sel',2)});
+    at(6150,function(){tap.classList.remove('on');show('one two sel how',2)});
+    at(13650,play);
+  }
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    new IntersectionObserver(function(entries){
+      if(entries[entries.length-1].isIntersecting)play();else stop();
+    },{threshold:.35}).observe(stage);
+  }
+})();
+</script>
+</body>
+</html>
