@@ -206,7 +206,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
     <a class="logo" href="#top">מוכנים לכיתה א׳</a>
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="alef.html" data-track="alef">אָלֶף</a>
-      <a href="#tracks" data-track="course">חוג הכנה לכיתה א׳</a>
+      <a href="course.html" data-track="course">חוג הכנה לכיתה א׳</a>
       <a href="lectures.html" data-track="lectures">הרצאות להורים</a>
       <a href="about.html">נעים להכיר</a>
     </nav>
@@ -215,7 +215,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="תפריט נייד">
     <a href="alef.html">אָלֶף</a>
-    <a href="#tracks">חוג הכנה לכיתה א׳</a>
+    <a href="course.html">חוג הכנה לכיתה א׳</a>
     <a href="lectures.html">הרצאות להורים</a>
     <a href="about.html">נעים להכיר</a>
   </nav>
@@ -253,7 +253,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
         <div class="media"><img src="assets/course.jpg" width="329" height="196" alt="שלוש ילדות מתאימות כרטיסי תמונות לכרטיסי אותיות על שולחן" loading="lazy"></div>
         <h3>חוג הכנה לכיתה א׳</h3>
         <p>שמונה מפגשים בקבוצה של ארבעה ילדים, למידה דרך חוויה ומשחק, וקשר רציף עם ההורים.</p>
-        <a class="arrow-link plain" href="#contact" data-interest="course"><span class="label">להרשמה לחוג</span><span class="circle"><img src="assets/arrow13.svg" width="13" height="13" alt=""></span></a>
+        <a class="arrow-link plain" href="course.html"><span class="label">להרשמה לחוג</span><span class="circle"><img src="assets/arrow13.svg" width="13" height="13" alt=""></span></a>
       </article>
       <article class="card reveal">
         <div class="media"><img src="assets/lectures.jpg" width="329" height="196" alt="מיכל בשיחת וידאו עם הורים" loading="lazy"></div>
@@ -329,7 +329,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
     </div>
     <div class="col">
       <strong>המסלולים</strong>
-      <a href="#tracks">חוג הכנה לכיתה א׳</a>
+      <a href="course.html">חוג הכנה לכיתה א׳</a>
       <a href="alef.html">אָלֶף, האפליקציה</a>
       <a href="lectures.html">הרצאות להורים</a>
       <a href="about.html">נעים להכיר</a>
@@ -355,14 +355,6 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
     toggle.setAttribute('aria-label',open?'סגירת תפריט':'פתיחת תפריט');
   });
   document.querySelectorAll('.mobile-menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')})});
-
-  // Card CTAs preselect the matching interest chip
-  document.querySelectorAll('[data-interest]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var el=document.getElementById(a.dataset.interest==='course'?'i-course':'i-lecture');
-      if(el) el.checked=true;
-    });
-  });
 
   // Reveal on scroll
   var els=document.querySelectorAll('.reveal');
