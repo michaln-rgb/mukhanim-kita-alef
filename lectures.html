@@ -103,12 +103,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .form{flex:0 0 432px;background:#fff;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 32px rgba(74,31,42,.1)}
 .form .form-title{font-weight:700;font-size:22px;line-height:30px}
 .kind{position:relative;display:flex;gap:4px;margin:12px 0;padding:4px;border:0;border-radius:999px;background:var(--beige)}
-.kind::before{content:"";position:absolute;top:4px;bottom:4px;right:4px;width:calc(50% - 6px);border-radius:999px;background:var(--lavender);transition:transform .38s cubic-bezier(.3,.9,.3,1)}
-.kind:has(#k-personal:checked)::before{transform:translateX(calc(-100% - 4px))}
 .kind label{position:relative;flex:1 1 0;min-width:0;cursor:pointer}
 .kind input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.kind span{position:relative;display:block;padding:10px 8px;border-radius:999px;text-align:center;font-size:16px;line-height:24px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .3s ease}
-.kind input:checked + span{color:var(--ink)}
+.kind span{position:relative;display:block;padding:10px 8px;border-radius:999px;text-align:center;font-size:16px;line-height:24px;font-weight:500;color:var(--muted);white-space:nowrap;transition:background-color .25s ease,color .25s ease}
+.kind input:checked + span{background:var(--lavender);color:var(--ink)}
 .kind label:hover input:not(:checked) + span{color:var(--ink)}
 .kind input:focus-visible + span{outline:2px solid var(--orange);outline-offset:2px}
 .form .field{width:100%;height:58px;border-radius:999px;border:1px solid var(--field-line);background:#fff;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);text-align:right}
