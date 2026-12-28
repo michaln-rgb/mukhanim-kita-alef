@@ -63,17 +63,19 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .split{display:flex;align-items:center;gap:80px}
 .split .text{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px}
 .title{font-weight:900;font-size:40px;line-height:56px}
-.title-row{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:16px}
-.title-row .role{font-weight:500;font-size:24px;line-height:48px}
+.intro{flex:1;min-width:0}
+.intro .eyebrow{font-weight:500;font-size:20px;line-height:28px}
+.intro h1{font-weight:900;font-size:56px;line-height:64px;margin-top:20px}
+.intro .role{font-weight:500;font-size:24px;line-height:36px;margin-top:8px}
+.intro .bio{font-size:20px;line-height:34px;color:var(--muted);margin-top:24px}
 .copy{max-width:600px;font-size:18px;line-height:1.6;color:var(--muted)}
-.copy.spaced p + p{margin-top:1.6em}
 .photo{flex:0 1 480px;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--photo-bg)}
 .learned .photo{background:#fff}
 .photo img{width:100%;height:100%;object-fit:cover}
-.beliefs{padding-top:64px;padding-bottom:116px}
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:112px;margin-top:24px}
-.columns h3{display:flex;align-items:center;gap:16px;font-weight:500;font-size:20px;line-height:28px;color:var(--muted)}
-.columns h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex-shrink:0}
+.beliefs{padding-top:64px;padding-bottom:104px}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:112px;margin-top:32px}
+.columns svg{display:block;width:112px;height:112px;margin-bottom:12px}
+.columns h3{font-weight:500;font-size:20px;line-height:28px;color:var(--muted)}
 .columns p{font-size:16px;line-height:24px;color:var(--muted);margin-top:12px}
 
 /* Closing + form */
@@ -140,8 +142,16 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   :root{--pad:20px}
   .about-intro,.learned,.beliefs{padding-top:40px;padding-bottom:64px}
   .title{font-size:34px;line-height:44px}
-  .title-row .role{font-size:20px;line-height:32px}
-  .columns{grid-template-columns:1fr;gap:32px}
+  .intro .eyebrow{font-size:18px}
+  .intro h1{font-size:44px;line-height:52px;margin-top:12px}
+  .intro .role{font-size:20px;line-height:30px}
+  .intro .bio{font-size:18px;line-height:30px;margin-top:16px}
+  .columns{display:block;margin-top:28px}
+  .columns > div{display:grid;grid-template-columns:84px 1fr;column-gap:20px;align-items:center;padding-bottom:24px}
+  .columns > div + div{border-top:1px solid #E6DCD6;padding-top:24px}
+  .columns > div:last-child{padding-bottom:0}
+  .columns svg{width:84px;height:84px;margin:0}
+  .columns p{margin-top:4px}
   .closing{padding:64px 0}
   .closing h2{font-size:52px}
   .form .body{gap:28px}
@@ -179,17 +189,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 <main>
   <section class="about-intro wrap">
     <div class="split">
-      <div class="text">
-        <div class="title-row">
-          <h1 class="title">היי, אני מיכל.</h1>
-          <p class="role">מורה מחנכת ואמא לשניים.</p>
-        </div>
-        <div class="copy spaced">
-          <p>בעשור האחרון חינכתי כיתות א׳ עד ג׳, כתבתי תוכניות לימודים ובשנים האחרונות גם פיתחתי והעברתי תוכנית הכנה לכיתה א׳. מתוך הניסיון הזה אני מכירה מקרוב את מה שנדרש מילדים בתחילת דרכם בבית הספר.</p>
-          <p>כשהבת הגדולה שלי עלתה לכיתה א׳, חוויתי את המעבר הזה גם מהצד השני, עם כל השאלות, החששות וההתלבטויות שמלווים את ההורים בתקופה הזו.</p>
-        </div>
+      <div class="intro">
+        <p class="eyebrow">נעים להכיר</p>
+        <h1>היי, אני מיכל.</h1>
+        <p class="role">מורה מחנכת ואמא לשניים.</p>
+        <p class="bio">בעשור האחרון חינכתי כיתות א׳ עד ג׳, כתבתי תוכניות לימודים ובשנים האחרונות גם פיתחתי והעברתי תוכנית הכנה לכיתה א׳. מתוך הניסיון הזה אני מכירה מקרוב את מה שנדרש מילדים בתחילת דרכם בבית הספר.</p>
       </div>
-      <div class="photo"><img src="assets/michal.jpg" width="760" height="640" alt="מיכל וולף"></div>
+      <div class="photo"><img src="assets/about-michal.jpg" width="960" height="960" alt="מיכל וולף"></div>
     </div>
   </section>
 
@@ -210,17 +216,17 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   <section class="beliefs wrap" aria-labelledby="beliefs-title">
     <h2 class="title" id="beliefs-title">במה אני מאמינה</h2>
     <div class="columns">
-      <div style="--c:var(--orange)">
-        <h3>ללמוד מתוך הנאה</h3>
-        <p>המפגש עם הלמידה צריך לעורר בילד סקרנות וחשק ללמוד. החיבור בין למידה, הנאה ומשחק יוצר מוטיבציה פנימית שמלווה את הילד גם בהמשך הדרך.</p>
+      <div>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M52 26H82A5 5 0 0 1 87 31V65H102A5 5 0 0 1 107 70V104A5 5 0 0 1 102 109H32A5 5 0 0 1 27 104V70A5 5 0 0 1 32 65H47V31A5 5 0 0 1 52 26Z" fill="#F6B98E"/><g fill="none" stroke="#4A1F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="16" width="40" height="40" rx="5"/><rect x="18" y="56" width="40" height="40" rx="5"/><rect x="58" y="56" width="40" height="40" rx="5"/><path d="M48 26L68 46M68 26V29C68 34 65 37 61 39M48 46V43C48 38 51 35 55 33"/><circle cx="38" cy="76" r="9"/><path d="M78 66L88 84H68Z"/></g></svg>
+        <div><h3>ללמוד מתוך הנאה</h3><p>המפגש עם הלמידה צריך לעורר בילד סקרנות וחשק ללמוד. החיבור בין למידה, הנאה ומשחק יוצר מוטיבציה פנימית שמלווה את הילד גם בהמשך הדרך.</p></div>
       </div>
-      <div style="--c:var(--green)">
-        <h3>כל ילד בקצב שלו</h3>
-        <p>הכנה לכיתה א׳ אינה מרוץ. המטרה היא להקנות לילד את המיומנויות הנדרשות, בלי להשוות אותו לאחרים ובלי להקדים את מה שילמד בבית הספר.</p>
+      <div>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="66" cy="66" r="40" fill="#C9D3B4"/><g fill="none" stroke="#4A1F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 98H74A11 11 0 0 0 74 76H45A9 9 0 0 1 45 58H84"/><circle cx="21" cy="98" r="7"/><path d="M84 56C84 56 102 42 102 29A18 18 0 0 0 66 29C66 42 84 56 84 56Z"/><circle cx="84" cy="29" r="6"/></g></svg>
+        <div><h3>כל ילד בקצב שלו</h3><p>הכנה לכיתה א׳ אינה מרוץ. המטרה היא להקנות לילד את המיומנויות הנדרשות, בלי להשוות אותו לאחרים ובלי להקדים את מה שילמד בבית הספר.</p></div>
       </div>
-      <div style="--c:var(--purple)">
-        <h3>להתחיל בביטחון</h3>
-        <p>ילד שמגיע מוכן לכיתה א׳ ניגש למשימות בביטחון, עם דימוי עצמי חיובי ונכונות להתנסות, גם כשהוא פוגש משהו חדש.</p>
+      <div>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M34 60A26 26 0 0 1 60 34H76A26 26 0 0 1 102 60V102A9 9 0 0 1 93 111H43A9 9 0 0 1 34 102Z" fill="#C3C6DE"/><g fill="none" stroke="#4A1F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 50A26 26 0 0 1 50 24H66A26 26 0 0 1 92 50V92A9 9 0 0 1 83 101H33A9 9 0 0 1 24 92Z"/><path d="M46 24V19A7 7 0 0 1 53 12H63A7 7 0 0 1 70 19V24M44 44H72M36 101V72A7 7 0 0 1 43 65H73A7 7 0 0 1 80 72V101M36 80H80M58 80V88M24 62H20A6 6 0 0 0 14 68V86A6 6 0 0 0 20 92H24M92 62H96A6 6 0 0 1 102 68V86A6 6 0 0 1 96 92H92"/></g></svg>
+        <div><h3>להתחיל בביטחון</h3><p>ילד שמגיע מוכן לכיתה א׳ ניגש למשימות בביטחון, עם דימוי עצמי חיובי ונכונות להתנסות, גם כשהוא פוגש משהו חדש.</p></div>
       </div>
     </div>
   </section>
