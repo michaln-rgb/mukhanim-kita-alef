@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חוג הכנה לכיתה א׳ · מוכנים לכיתה א׳</title>
+<meta name="description" content="חוג הכנה לכיתה א׳ בקבוצה קטנה בתל אביב: 8 מפגשים של 50 דקות, עד 4 ילדים, עם שירים, משחקים ודפי עבודה. מועדים והרשמה.">
+<link rel="preload" href="assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/heebo-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/heebo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/heebo-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/heebo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/heebo-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/heebo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:800;src:url(assets/fonts/heebo-hebrew-800-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:800;src:url(assets/fonts/heebo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/heebo-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/heebo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;
+  --ink:#4A1F2A; --ink-80:rgba(74,31,42,.8); --muted:#6A4650;
+  --beige:#F8F3EC; --photo-bg:#F2ECE3; --line:#E9E0D3; --field-line:#E2D6C8;
+  --cream:#FBF6EF; --rose:#D9C9CE;
+  --peach:#F6B98E; --sage:#C9D3B4; --lavender:#C3C6DE; --peach-line:#DD9C70;
+  --orange:#E8955F; --green:#8FA672; --purple:#8C8FBF;
+  --max:1184px; --pad:128px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);transition:box-shadow .25s}
+.header.scrolled{box-shadow:0 1px 0 var(--line)}
+.header .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;max-width:1440px;margin:0 auto}
+.logo{font-weight:700;font-size:22px;line-height:28px;white-space:nowrap}
+.nav{display:flex;gap:28px;font-size:16px}
+.nav a{position:relative;padding:4px 0}
+.nav a:hover{color:var(--muted)}
+.nav a[aria-current]{font-weight:500;box-shadow:0 1px 0 var(--ink)}
+.btn-outline,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
+.btn-outline{border:1px solid var(--ink);background:#fff}
+.btn-outline:hover{background:var(--beige)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--muted)}
+.btn-primary,.btn-tall{height:56px}
+.menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;right:0}
+.menu-toggle span::before{top:-7px}.menu-toggle span::after{top:7px}
+.menu-open .menu-toggle span{background:transparent}
+.menu-open .menu-toggle span::before{transform:translateY(7px) rotate(45deg)}
+.menu-open .menu-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* Shared */
+.title{font-weight:900;font-size:40px;line-height:56px;text-wrap:pretty}
+
+/* Hero */
+.hero{display:flex;align-items:center;gap:72px;padding-top:48px;padding-bottom:88px}
+.hero .text{flex:552 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero .eyebrow{font-weight:500;font-size:20px;line-height:28px}
+.hero h1{font-weight:900;font-size:56px;line-height:64px}
+.hero .lead{max-width:480px;font-size:18px;line-height:29px;color:var(--muted)}
+.hero .btn-primary{align-self:flex-start;margin-top:8px}
+.hero .photo{flex:528 1 32px;min-width:0;padding:16px;border-radius:16px;background:var(--peach)}
+.hero .photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+
+/* Numbers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:32px 0;border-top:1px solid #EEE5E2;border-bottom:1px solid #EEE5E2;list-style:none;text-align:center}
+.stats strong{display:block;font-weight:900;font-size:48px;line-height:64px}
+.stats span{display:block;font-weight:500;font-size:18px;line-height:26px;color:var(--muted)}
+
+/* Mosaic: a grid of four square columns. Photos fill their tile */
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:16px;padding-top:88px;padding-bottom:88px}
+.mosaic > *{min-width:0}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.mosaic .tile{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:40px;border-radius:16px;font-size:18px;line-height:29px}
+.mosaic .look{background:var(--beige);color:var(--muted)}
+.mosaic .look h2{color:var(--ink)}
+.mosaic .parents{background:var(--ink);color:#E9DADD}
+.mosaic .parents h2{font-weight:700;font-size:32px;line-height:44px;color:var(--cream)}
+.mosaic .big{grid-column:3/span 2;grid-row:1/span 2;aspect-ratio:1}
+.mosaic .wide{grid-column:span 2}
+.mosaic .small{aspect-ratio:1}
+
+/* Topics */
+.topics{padding-bottom:88px}
+.topics ul{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;margin-inline:-48px;list-style:none}
+.topics li{padding-inline:48px}
+.topics li + li{border-inline-start:1px solid #E6DCD6}
+.topics svg{display:block;width:112px;height:112px;margin-bottom:20px}
+.topics h3{font-weight:700;font-size:28px;line-height:40px}
+.topics li p{margin-top:8px;font-size:18px;line-height:28px;color:var(--muted)}
+
+/* Signup */
+.contact{background:var(--peach);padding:88px 0;scroll-margin-top:80px}
+.contact :focus-visible{outline-color:var(--ink)}
+.contact .inner{display:flex;align-items:flex-start;gap:96px}
+.contact .text{flex:656 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.contact h2{font-weight:900;font-size:72px;line-height:84px}
+.contact h2 span{display:block}
+.contact .place{font-weight:500;font-size:20px;line-height:30px}
+.dates{border:0;min-width:0}
+.dates label{display:grid;grid-template-columns:24px 160px 1fr;column-gap:16px;align-items:center;padding:14px 0;font-size:18px;line-height:28px;cursor:pointer}
+.dates label + label{border-top:1px solid var(--peach-line)}
+.dates input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:50%;cursor:pointer;transition:background-color .25s ease}
+.dates input:checked{background:radial-gradient(circle,var(--ink) 0 5.5px,#fff 6.5px)}
+.dates input:focus-visible{border-radius:50%}
+.dates label:hover input:not(:checked){background:rgba(255,255,255,.5)}
+.dates strong{font-weight:700;font-size:20px;white-space:nowrap}
+.form{flex:0 0 432px;background:#fff;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 32px rgba(74,31,42,.1)}
+.price{padding-bottom:16px;color:var(--muted);line-height:24px}
+.price .label{font-weight:500;font-size:18px;line-height:26px}
+.price strong{display:block;font-weight:900;font-size:72px;line-height:88px;color:var(--ink);white-space:nowrap}
+.form .field{width:100%;height:58px;border-radius:999px;border:1px solid var(--field-line);background:#fff;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);text-align:right}
+.form .field::placeholder{color:var(--muted);opacity:1}
+.form .field:focus{outline:2px solid var(--orange);outline-offset:2px}
+.form .field[aria-invalid="true"]{border-color:#C0392B}
+.form-msg{font-size:16px;line-height:24px}
+.form-msg:empty{display:none}
+.form .btn-primary{width:100%;margin-top:12px}
+.form .deposit{line-height:24px;text-align:center;color:var(--muted)}
+.terms{margin-top:56px;font-size:16px;line-height:24px}
+.terms h3{margin-bottom:4px;font-weight:700;font-size:16px;line-height:24px}
+
+/* Footer */
+.footer{background:var(--peach);border-top:1px solid var(--ink)}
+.footer .cols{display:flex;justify-content:space-between;align-items:flex-start;padding-top:32px;padding-bottom:32px;gap:32px}
+.footer .col{display:flex;flex-direction:column;gap:8px;font-size:16px}
+.footer strong{font-weight:700}
+.footer .brand{gap:10px}
+.footer .brand strong{font-size:24px}
+.footer a:hover{color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Responsive */
+@media (max-width:1280px){
+  :root{--pad:64px}
+  .hero,.contact .inner{gap:56px}
+  .hero h1{font-size:48px;line-height:56px}
+  .mosaic .tile{padding:32px}
+  .topics ul{margin-inline:-28px}
+  .topics li{padding-inline:28px}
+  .contact h2{font-size:56px;line-height:68px}
+}
+@media (max-width:1024px){
+  :root{--pad:40px}
+  .header .bar{padding:12px 24px}
+  .nav,.header .btn-outline{display:none}
+  .menu-toggle{display:flex}
+  .mobile-menu{position:fixed;inset:64px 0 auto 0;background:#fff;padding:16px 24px 28px;display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 24px -16px rgba(74,31,42,.4);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .menu-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu a{font-size:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a[aria-current]{font-weight:500}
+  .hero{gap:32px}
+  .hero h1{font-size:40px;line-height:48px}
+  .mosaic .tile{padding:24px;font-size:16px;line-height:26px}
+  .mosaic .look h2{font-size:32px;line-height:44px}
+  .mosaic .parents h2{font-size:26px;line-height:36px}
+  .topics ul{margin-inline:-20px}
+  .topics li{padding-inline:20px}
+  .topics h3{font-size:22px;line-height:32px}
+  .topics li p{font-size:16px;line-height:26px}
+  .contact .inner{flex-direction:column;align-items:stretch;gap:32px}
+  .form{flex:none;width:100%;max-width:520px}
+}
+@media (min-width:1025px){.mobile-menu{display:none}}
+@media (max-width:760px){
+  :root{--pad:20px}
+  .title{font-size:34px;line-height:44px}
+  .hero{flex-direction:column;align-items:stretch;gap:36px;padding-top:32px;padding-bottom:48px}
+  .hero .text,.hero .photo{flex:none}
+  .hero .text{gap:20px}
+  .hero .eyebrow{font-size:18px;line-height:28px}
+  .hero .lead{font-size:16px;line-height:26px;max-width:none}
+  .hero .btn-primary{align-self:stretch}
+  .hero .photo{padding:16px}
+  .stats{padding:20px 0}
+  .stats strong{font-size:32px;line-height:40px}
+  .stats span{font-size:14px;line-height:20px;text-wrap:balance}
+  .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto;gap:12px;padding-top:56px;padding-bottom:56px}
+  .mosaic .big{grid-column:span 2;grid-row:auto}
+  .mosaic .wide{aspect-ratio:584/284}
+  .mosaic .tile{padding:28px 24px}
+  .mosaic .look h2{font-size:34px;line-height:44px}
+  .topics{padding-bottom:56px}
+  .topics ul{display:block;margin:28px 0 0}
+  .topics li{display:grid;grid-template-columns:84px 1fr;column-gap:20px;align-items:center;padding:0 0 24px}
+  .topics li + li{border-inline-start:0;border-top:1px solid #E6DCD6;padding-top:24px}
+  .topics li:last-child{padding-bottom:0}
+  .topics svg{width:84px;height:84px;margin:0}
+  .topics h3{font-size:20px;line-height:30px}
+  .topics li p{margin-top:4px}
+  .contact{padding:56px 0}
+  .contact h2{font-size:44px;line-height:54px}
+  .contact .text{gap:16px}
+  .contact .place{font-size:18px;line-height:28px}
+  .dates label{grid-template-columns:24px 1fr;padding:12px 0;line-height:26px}
+  .dates input{grid-row:span 2}
+  .dates label span{grid-column:2;font-size:16px}
+  .price strong{font-size:56px;line-height:72px}
+  .terms{margin-top:40px}
+  .form{max-width:none;padding:28px 24px}
+  .footer .cols{flex-direction:column}
+}
+@media (max-width:374px){
+  .title{font-size:30px;line-height:40px}
+  .hero h1{font-size:36px;line-height:44px}
+  .contact h2{font-size:38px;line-height:48px}
+  .form{padding:24px 16px}
+  .mosaic .look h2{font-size:30px;line-height:40px}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="bar">
+    <a class="logo" href="index.html">מוכנים לכיתה א׳</a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="alef.html">אָלֶף</a>
+      <a href="course.html" aria-current="page">חוג הכנה לכיתה א׳</a>
+      <a href="lectures.html">הרצאות להורים</a>
+      <a href="about.html">נעים להכיר</a>
+    </nav>
+    <a class="btn-outline" href="#contact"><span>בואו נדבר</span><img src="assets/arrow24.svg" width="24" height="24" alt=""></a>
+    <button class="menu-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="תפריט נייד">
+    <a href="alef.html">אָלֶף</a>
+    <a href="course.html" aria-current="page">חוג הכנה לכיתה א׳</a>
+    <a href="lectures.html">הרצאות להורים</a>
+    <a href="about.html">נעים להכיר</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="text">
+      <p class="eyebrow">חוג הכנה לכיתה א׳</p>
+      <h1>נכנסים לכיתה א׳<br>עם חשק וביטחון.</h1>
+      <p class="lead">חוויה מזמינה ומהנה בקבוצה קטנה, עם שירים, משחקים ודפי עבודה מגוונים.</p>
+      <a class="btn-primary" href="#contact">למועדים ולהרשמה</a>
+    </div>
+    <div class="photo"><img src="assets/course.jpg" width="1316" height="790" alt="שלוש ילדות מתאימות כרטיסי תמונות לכרטיסי אותיות על שולחן"></div>
+  </section>
+
+  <div class="wrap">
+    <ul class="stats">
+      <li><strong>8</strong><span>מפגשים בקורס</span></li>
+      <li><strong>4</strong><span>ילדים לכל היותר בקבוצה</span></li>
+      <li><strong>50</strong><span>דקות למפגש</span></li>
+    </ul>
+  </div>
+
+  <section class="wrap mosaic">
+    <div class="tile look">
+      <h2 class="title">איך זה נראה במפגש?</h2>
+      <p>הלמידה דיפרנציאלית, משחקית ומעניינת. הקבוצה הקטנה מאפשרת יחס אישי והתאמה לכל ילד.ה.</p>
+    </div>
+    <img class="big" src="assets/course/worksheet.jpg" width="1168" height="1168" alt="ידיים של ילד פותרות בעיפרון דף עבודה של מבוך צליל פותח" loading="lazy">
+    <div class="tile parents">
+      <h2>גם ההורים מקבלים תמונה.</h2>
+      <p>אני מתבוננת בילדים מקרוב, בעבודה האישית ובדינמיקה הקבוצתית, ונותנת להורים הכוונה מקצועית: מה נקודות החוזק, ומה כדאי לחזק לקראת הכניסה לכיתה א׳.</p>
+    </div>
+  </section>
+
+  <section class="topics wrap">
+    <h2 class="title">במהלך הקורס נעבוד על:</h2>
+    <ul>
+      <li>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#F6B98E"><path transform="translate(9 10)" d="M60 32C49 23 31 21 13 24V91C31 88 49 90 60 99C71 90 89 88 107 91V24C89 21 71 23 60 32Z"/></g><g fill="none" stroke="#4A1F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 32C49 23 31 21 13 24V91C31 88 49 90 60 99C71 90 89 88 107 91V24C89 21 71 23 60 32Z"/><path d="M60 32V99M26 42C34 41 41 42 47 44M26 57C34 56 41 57 47 59M94 42C86 41 79 42 73 44M94 57C86 56 79 57 73 59"/></g></svg>
+        <div><h3>שפה וחשבון</h3><p>מודעות פונולוגית: צליל פותח וסוגר ופירוק מילים לצלילים. מוכנות לקריאה וכתיבה, אוריינות וחשבון</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 136 136" aria-hidden="true"><rect x="34" y="38" width="82" height="78" rx="8" fill="#F6B98E"/><g fill="none" stroke="#4A1F2A" stroke-width="2.83" stroke-linecap="round" stroke-linejoin="round"><path d="M84 28H30A8 8 0 0 0 22 36V98A8 8 0 0 0 30 106H94A8 8 0 0 0 102 98V62M36 88C42 79 47 79 49 86C51 93 56 92 61 85"/><path fill="#fff" d="M60 70L102 24C103.4 22.8 105.2 22.2 107 22.2C108.8 22.3 110.5 23 111.9 24.2C113.2 25.4 114.1 27.1 114.3 28.9C114.5 30.7 114 32.5 113 34L71 80L57 84Z"/><path d="M95 32L106 42"/></g></svg>
+        <div><h3>כתיבה ומוטוריקה</h3><p>מיומנויות גרפומוטוריות: אחיזת עיפרון, עיצוב אותיות ומספרים, ומוטוריקה עדינה</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#F6B98E"><circle cx="66" cy="60" r="40"/></g><g fill="none" stroke="#4A1F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 104V52M58 66C58 46 44 34 22 34C22 54 36 66 58 66ZM58 52C58 32 72 18 94 18C94 40 80 52 58 52ZM34 104H82"/></g></svg>
+        <div><h3>הרגלים וביטחון</h3><p>הרגלי למידה וישיבה במסגרת קבוצתית, עצמאות, התארגנות וביטחון כלומד.ת</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="c-title">
+    <div class="wrap">
+      <div class="inner">
+        <div class="text">
+          <h2 id="c-title"><span>בוחרים מועד</span> <span>ונרשמים.</span></h2>
+          <p class="place">המפגשים בביתי, במתחם גינדי בתל אביב.</p>
+          <fieldset class="dates" aria-label="בחירת מועד">
+            <label><input type="radio" name="date" form="lead-form" value="פברואר, חמישי" checked><strong>פברואר – חמישי</strong><span>נפתח ביום חמישי, 11.2</span></label>
+            <label><input type="radio" name="date" form="lead-form" value="פברואר, ראשון"><strong>פברואר – ראשון</strong><span>נפתח ביום ראשון, 14.2</span></label>
+            <label><input type="radio" name="date" form="lead-form" value="אפריל, חמישי"><strong>אפריל – חמישי</strong><span>נפתח ביום חמישי, 29.4</span></label>
+            <label><input type="radio" name="date" form="lead-form" value="מאי, ראשון"><strong>מאי – ראשון</strong><span>נפתח ביום ראשון, 2.5</span></label>
+            <label><input type="radio" name="date" form="lead-form" value="יולי מרוכז"><strong>יולי מרוכז</strong><span><bdi dir="ltr">1.7–29.7</bdi>, בימי ראשון וחמישי</span></label>
+          </fieldset>
+        </div>
+        <form class="form" id="lead-form" aria-label="הרשמה לחוג" novalidate>
+          <div class="price">
+            <p class="label">עלות הקורס</p>
+            <strong>1,200 ₪</strong>
+            <p>ניתן לחלק לשני תשלומים: בשיעור הראשון ובשיעור הרביעי.</p>
+          </div>
+          <input class="field" id="f-name" name="name" type="text" placeholder="שם ההורה" autocomplete="name" required aria-label="שם ההורה">
+          <input class="field" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" required aria-label="טלפון" dir="rtl">
+          <p class="form-msg" role="alert" aria-live="polite"></p>
+          <button class="btn-primary" type="submit">להרשמה לחוג</button>
+          <p class="deposit">לשמירת מקום: 200 ₪, המקוזזים ממחיר הקורס</p>
+        </form>
+      </div>
+      <div class="terms">
+        <h3>תנאי הרשמה וביטול</h3>
+        <p>דמי ההרשמה יוחזרו במלואם במקרה של אי־פתיחת קבוצה או ביטול מצד המדריכה. במקרה של ביטול מצד המשפחה פחות משבועיים לפני פתיחת הקורס – דמי ההרשמה אינם מוחזרים.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap cols">
+    <div class="col brand">
+      <strong>מוכנים לכיתה א׳</strong>
+      <span>© 2026 מיכל וולף</span>
+    </div>
+    <div class="col">
+      <strong>המסלולים</strong>
+      <a href="course.html">חוג הכנה לכיתה א׳</a>
+      <a href="alef.html">אָלֶף, האפליקציה</a>
+      <a href="lectures.html">הרצאות להורים</a>
+      <a href="about.html">נעים להכיר</a>
+    </div>
+    <div class="col">
+      <strong>דברו איתי</strong>
+      <span>[טלפון] · [מייל]</span>
+      <span>[אינסטגרם]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.querySelector('.header');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var toggle=document.querySelector('.menu-toggle');
+  toggle.addEventListener('click',function(){
+    var open=document.body.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded',open);
+    toggle.setAttribute('aria-label',open?'סגירת תפריט':'פתיחת תפריט');
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')})});
+
+  // Lead form. TODO before launch: send the details to the address Michal gives.
+  // Until then the form says plainly that nothing was sent.
+  var form=document.getElementById('lead-form'), msg=form.querySelector('.form-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.elements.name.value.trim(), phone=form.elements.phone.value.replace(/[\s-]/g,'');
+    var okPhone=/^(\+972|0)\d{8,9}$/.test(phone);
+    form.elements.name.setAttribute('aria-invalid',!name);
+    form.elements.phone.setAttribute('aria-invalid',!okPhone);
+    if(!name){msg.textContent='נשמח לדעת איך קוראים לכם';form.elements.name.focus();return}
+    if(!okPhone){msg.textContent='נראה שמספר הטלפון לא מלא';form.elements.phone.focus();return}
+    msg.textContent='הטופס עדיין לא פעיל, והפרטים לא נשלחו.';
+  });
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
