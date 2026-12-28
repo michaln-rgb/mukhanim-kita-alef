@@ -44,11 +44,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .nav a{position:relative;padding:4px 0}
 .nav a:hover{color:var(--muted)}
 .nav a[aria-current]{font-weight:500;box-shadow:0 1px 0 var(--ink)}
-.btn-outline,.btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
+.btn-outline,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
 .btn-outline{border:1px solid var(--ink);background:#fff}
 .btn-outline:hover{background:var(--beige)}
-.btn-solid{background:var(--peach);color:var(--ink);height:56px}
-.btn-solid:hover{background:#F3A979}
+.btn-primary{background:var(--ink);color:#fff;height:56px}
+.btn-primary:hover{background:var(--muted)}
 .menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center}
 .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
 .menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;right:0}
@@ -58,51 +58,54 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .menu-open .menu-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
 
 /* Page sections */
-.about-intro,.learned{padding-top:64px;padding-bottom:104px}
-.learned{background:var(--beige)}
-.split{display:flex;align-items:center;gap:80px}
+.about-intro{padding-top:48px;padding-bottom:88px}
+.learned{padding-top:88px;padding-bottom:88px;background:var(--beige)}
+.split{display:flex;align-items:center;gap:72px}
 .split .text{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px}
-.title{font-weight:900;font-size:40px;line-height:56px}
+.title{font-weight:900;font-size:40px;line-height:56px;text-wrap:pretty}
 .intro{flex:1;min-width:0}
 .intro .eyebrow{font-weight:500;font-size:20px;line-height:28px}
-.intro h1{font-weight:900;font-size:56px;line-height:64px;margin-top:20px}
+.intro h1{font-weight:900;font-size:56px;line-height:64px;margin-top:24px}
 .intro .role{font-weight:500;font-size:24px;line-height:36px;margin-top:8px}
-.intro .bio{font-size:20px;line-height:34px;color:var(--muted);margin-top:24px}
-.copy{max-width:600px;font-size:18px;line-height:1.6;color:var(--muted)}
-.photo{flex:0 1 480px;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--photo-bg)}
+.intro .bio{max-width:480px;font-size:18px;line-height:29px;color:var(--muted);margin-top:24px}
+.copy{max-width:600px;font-size:18px;line-height:29px;color:var(--muted)}
+.copy p + p{margin-top:16px}
+.photo{flex:0 1 480px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--photo-bg)}
+.about-intro .photo{flex-basis:400px;margin-inline-end:80px}
 .learned .photo{background:#fff}
 .photo img{width:100%;height:100%;object-fit:cover}
-.beliefs{padding-top:64px;padding-bottom:104px}
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:112px;margin-top:32px}
-.columns svg{display:block;width:112px;height:112px;margin-bottom:12px}
-.columns h3{font-weight:500;font-size:20px;line-height:28px;color:var(--muted)}
-.columns p{font-size:16px;line-height:24px;color:var(--muted);margin-top:12px}
+.beliefs{padding-top:88px;padding-bottom:88px}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;margin-inline:-48px}
+.columns > div{padding-inline:48px}
+.columns > div + div{border-inline-start:1px solid #E6DCD6}
+.columns svg{display:block;width:112px;height:112px;margin-bottom:20px}
+.columns h3{font-weight:700;font-size:24px;line-height:32px}
+.columns p{margin-top:8px;font-size:18px;line-height:28px;color:var(--muted)}
 
 /* Closing + form */
-.closing{background:var(--ink);color:var(--cream);padding:104px 0}
-.closing .inner{display:flex;align-items:center;justify-content:space-between;gap:64px}
-.closing .statement{width:606px;max-width:100%;display:flex;flex-direction:column;gap:32px}
-.closing h2{font-weight:700;font-size:72px;line-height:1.1}
-.form{width:431px;max-width:100%;display:flex;flex-direction:column;gap:56px}
-.form .body{display:flex;flex-direction:column;gap:40px;align-items:flex-start}
-.form .group{display:flex;flex-direction:column;gap:16px;width:100%}
-.fields{display:flex;gap:16px}
-.field{flex:1;min-width:0}
-.field input{width:100%;height:52px;border-radius:999px;border:1px solid var(--field-line);background:#fff;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);text-align:right}
-.field input::placeholder{color:var(--muted)}
-.field input:focus{outline:2px solid var(--peach);outline-offset:2px}
-.field input[aria-invalid="true"]{border-color:#C0392B}
-.interests{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:0}
-.chips{display:flex;gap:10px;flex-wrap:nowrap}
-.interests legend{float:right;font-weight:500;font-size:16px;color:var(--rose);margin-left:4px}
+.closing{background:var(--ink);color:var(--cream);padding:88px 0;scroll-margin-top:80px}
+.closing .inner{display:flex;align-items:center;gap:96px}
+.closing .statement{flex:656 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.closing h2{font-weight:900;font-size:72px;line-height:84px}
+.closing h2 span{display:block}
+.form{flex:0 0 432px;background:#fff;color:var(--ink);border-radius:16px;padding:40px}
+.form .body{display:flex;flex-direction:column;gap:12px}
+.interests{min-width:0;margin-bottom:12px;border:0}
+.interests legend{font-weight:700;font-size:22px;line-height:30px}
+.chips{display:flex;gap:8px;margin-top:16px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--field-line);background:#fff;color:var(--ink);font-size:16px;cursor:pointer}
+.chip label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--field-line);background:var(--beige);font-size:16px;cursor:pointer}
 .chip label::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chip input:checked + label{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c)}
-.chip input:focus-visible + label{outline:2px solid var(--peach);outline-offset:2px}
-.form-msg{font-size:16px;color:var(--cream)}
+.chip input:focus-visible + label{outline:2px solid var(--orange);outline-offset:2px}
+.form .field{width:100%;height:58px;border-radius:999px;border:1px solid var(--field-line);background:#fff;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);text-align:right}
+.form .field::placeholder{color:var(--muted);opacity:1}
+.form .field:focus{outline:2px solid var(--orange);outline-offset:2px}
+.form .field[aria-invalid="true"]{border-color:#C0392B}
+.form-msg{font-size:16px;line-height:24px}
 .form-msg:empty{display:none}
+.form .btn-primary{width:100%;margin-top:12px}
 .thanks{display:none;font-size:20px;line-height:1.6}
 .form.sent .body{display:none}
 .form.sent .thanks{display:block}
@@ -119,7 +122,15 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Responsive */
-@media (max-width:1280px){:root{--pad:64px}.columns{gap:64px}.split{gap:56px}}
+@media (max-width:1280px){
+  :root{--pad:64px}
+  .split,.closing .inner{gap:56px}
+  .about-intro .photo{margin-inline-end:40px}
+  .intro h1{font-size:48px;line-height:56px}
+  .columns{margin-inline:-28px}
+  .columns > div{padding-inline:28px}
+  .closing h2{font-size:56px;line-height:68px}
+}
 @media (max-width:1024px){
   :root{--pad:40px}
   .header .bar{padding:12px 24px}
@@ -132,35 +143,45 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .mobile-menu a[aria-current]{font-weight:500}
   .split{flex-direction:column;align-items:stretch;gap:32px}
   .learned .split{flex-direction:column-reverse}
-  .photo{flex:none;width:100%;max-width:480px;align-self:center}
-  .columns{gap:40px}
-  .closing .inner{flex-direction:column;align-items:stretch}
-  .closing .statement,.form{width:100%}
+  .photo,.about-intro .photo{flex:none;width:100%;max-width:480px;margin:0;align-self:center}
+  .intro h1{font-size:40px;line-height:48px}
+  .columns{margin-inline:-20px}
+  .columns > div{padding-inline:20px}
+  .columns h3{font-size:22px;line-height:32px}
+  .columns p{font-size:16px;line-height:26px}
+  .closing .inner{flex-direction:column;align-items:stretch;gap:32px}
+  .closing .statement{flex:none}
+  .form{flex:none;width:100%;max-width:520px}
 }
-@media (min-width:1025px){.mobile-menu{display:none}}
+@media (min-width:1025px){.mobile-menu{display:none}.about-intro{display:flex;align-items:center;min-height:616px}.about-intro .split{flex:1;min-width:0}}
 @media (max-width:760px){
   :root{--pad:20px}
-  .about-intro,.learned,.beliefs{padding-top:40px;padding-bottom:64px}
+  .about-intro{padding-top:32px;padding-bottom:48px}
+  .learned,.beliefs{padding-top:56px;padding-bottom:56px}
   .title{font-size:34px;line-height:44px}
-  .intro .eyebrow{font-size:18px}
-  .intro h1{font-size:44px;line-height:52px;margin-top:12px}
+  .intro .eyebrow{font-size:18px;line-height:28px}
+  .intro h1{margin-top:20px}
   .intro .role{font-size:20px;line-height:30px}
-  .intro .bio{font-size:18px;line-height:30px;margin-top:16px}
-  .columns{display:block;margin-top:28px}
-  .columns > div{display:grid;grid-template-columns:84px 1fr;column-gap:20px;align-items:center;padding-bottom:24px}
-  .columns > div + div{border-top:1px solid #E6DCD6;padding-top:24px}
+  .intro .bio{max-width:none;font-size:16px;line-height:26px;margin-top:20px}
+  .copy{font-size:16px;line-height:26px}
+  .columns{display:block;margin:28px 0 0}
+  .columns > div{display:grid;grid-template-columns:84px 1fr;column-gap:20px;align-items:center;padding:0 0 24px}
+  .columns > div + div{border-inline-start:0;border-top:1px solid #E6DCD6;padding-top:24px}
   .columns > div:last-child{padding-bottom:0}
   .columns svg{width:84px;height:84px;margin:0}
+  .columns h3{font-size:20px;line-height:30px}
   .columns p{margin-top:4px}
-  .closing{padding:64px 0}
-  .closing h2{font-size:52px}
-  .form .body{gap:28px}
-  .fields{flex-direction:column}
-  .interests legend{float:none;width:100%;margin:0 0 10px}
-  .chips{gap:8px}
-  .chip label{padding:8px 12px}
-  .form .btn-solid{width:100%}
+  .closing{padding:56px 0}
+  .closing h2{font-size:44px;line-height:54px}
+  .form{max-width:none;padding:28px 24px}
   .footer .cols{flex-direction:column}
+}
+@media (max-width:374px){
+  .title{font-size:30px;line-height:40px}
+  .intro h1{font-size:36px;line-height:44px}
+  .closing h2{font-size:38px;line-height:48px}
+  .form{padding:24px 16px}
+  .chip label{padding:8px 10px;gap:6px}
 }
 </style>
 </head>
@@ -234,28 +255,24 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   <section class="closing" id="contact" aria-labelledby="c-title">
     <div class="wrap inner">
       <div class="statement">
-        <h2 id="c-title">שלוש דרכים להתחיל</h2>
+        <h2 id="c-title"><span>שלוש דרכים</span> <span>להתחיל</span></h2>
         <img src="assets/dots3.svg" width="112" height="28" alt="">
       </div>
 
       <form class="form" id="lead-form" aria-label="השארת פרטים" novalidate>
         <div class="body">
-          <div class="group">
-            <div class="fields">
-              <div class="field"><label class="sr" for="f-name" hidden>שם</label><input id="f-name" name="name" type="text" placeholder="שם" autocomplete="name" required aria-label="שם"></div>
-              <div class="field"><label class="sr" for="f-phone" hidden>טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" required aria-label="טלפון" dir="rtl"></div>
-            </div>
-            <fieldset class="interests">
-              <legend>מה מעניין אתכם?</legend>
-              <div class="chips">
+          <fieldset class="interests">
+            <legend>מה מעניין אתכם?</legend>
+            <div class="chips">
               <span class="chip" style="--c:var(--orange);--bg:#FDEBDD"><input type="checkbox" id="i-course" name="interest" value="חוג"><label for="i-course">חוג</label></span>
               <span class="chip" style="--c:var(--green);--bg:#EEF2E6"><input type="checkbox" id="i-alef" name="interest" value="אָלֶף"><label for="i-alef">אָלֶף</label></span>
               <span class="chip" style="--c:var(--purple);--bg:#ECEDF6"><input type="checkbox" id="i-lecture" name="interest" value="הרצאה"><label for="i-lecture">הרצאה</label></span>
-              </div>
-            </fieldset>
-            <p class="form-msg" role="alert" aria-live="polite"></p>
-          </div>
-          <button class="btn-solid" type="submit"><span>בואו נדבר</span><img src="assets/arrow24.svg" width="24" height="24" alt=""></button>
+            </div>
+          </fieldset>
+          <input class="field" id="f-name" name="name" type="text" placeholder="שם" autocomplete="name" required aria-label="שם">
+          <input class="field" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" required aria-label="טלפון" dir="rtl">
+          <p class="form-msg" role="alert" aria-live="polite"></p>
+          <button class="btn-primary" type="submit">בואו נדבר</button>
         </div>
         <p class="thanks" role="status">תודה! קיבלתי את הפרטים ואחזור אליכם בהקדם.<br>מיכל</p>
       </form>
