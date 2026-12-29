@@ -110,7 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .contact h2 span{display:block}
 .contact .place{font-weight:500;font-size:20px;line-height:30px}
 .dates{border:0;min-width:0}
-.dates label{display:grid;grid-template-columns:24px 160px 1fr;column-gap:16px;align-items:center;padding:14px 0;font-size:18px;line-height:28px;cursor:pointer}
+.dates label{display:grid;grid-template-columns:24px 160px 1fr auto;column-gap:16px;align-items:center;padding:14px 0;font-size:18px;line-height:28px;cursor:pointer}
 .dates label + label{border-top:1px solid var(--peach-line)}
 .dates input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:50%;cursor:pointer;transition:background-color .25s ease}
 .dates input:checked{background:radial-gradient(circle,var(--ink) 0 5.5px,#fff 6.5px)}
@@ -118,6 +118,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .dates label:hover input:not(:checked):not(:disabled){background:rgba(255,255,255,.5)}
 .dates label:has(input:disabled){cursor:default;color:var(--muted)}
 .dates input:disabled{border-color:var(--muted);opacity:.35;cursor:default}
+.dates em{font-style:normal;font-weight:500;font-size:14px;line-height:20px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.5);color:var(--ink);white-space:nowrap}
 .dates strong{font-weight:700;font-size:20px;white-space:nowrap}
 .form{flex:0 0 432px;background:#fff;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 32px rgba(74,31,42,.1)}
 .price{padding-bottom:16px;color:var(--muted);line-height:24px}
@@ -179,6 +180,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .contact .inner{flex-direction:column;align-items:stretch;gap:32px}
   .form{flex:none;width:100%;max-width:520px}
 }
+@media (min-width:1025px) and (max-width:1409px){
+  .dates label{grid-template-columns:24px auto 1fr}
+  .dates input{grid-row:span 2}
+  .dates label span{grid-column:2 / -1}
+  .dates em{grid-area:1 / 3;justify-self:start;margin-inline-start:-4px}
+}
 @media (min-width:1025px){.mobile-menu{display:none}.hero{min-height:616px}}
 @media (max-width:760px){
   :root{--pad:20px}
@@ -209,9 +216,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .contact h2{font-size:44px;line-height:54px}
   .contact .text{gap:16px}
   .contact .place{font-size:18px;line-height:28px}
-  .dates label{grid-template-columns:24px 1fr;padding:12px 0;line-height:26px}
+  .dates label{grid-template-columns:24px auto 1fr;padding:12px 0;line-height:26px}
   .dates input{grid-row:span 2}
-  .dates label span{grid-column:2;font-size:16px}
+  .dates label span{grid-column:2 / -1;font-size:16px}
+  .dates em{grid-area:1 / 3;justify-self:start;margin-inline-start:-4px}
   .price strong{font-size:56px;line-height:72px}
   .terms{margin-top:40px}
   .form{max-width:none;padding:28px 24px}
@@ -221,6 +229,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .title{font-size:30px;line-height:40px}
   .hero h1{font-size:36px;line-height:44px}
   .contact h2{font-size:38px;line-height:48px}
+  .dates input:disabled{grid-row:span 3}
+  .dates em{grid-area:3 / 2 / auto / -1;margin:4px 0 0}
   .form{padding:24px 16px}
   .mosaic .look h2{font-size:30px;line-height:40px}
 }
@@ -309,9 +319,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
           <fieldset class="dates" aria-label="בחירת מועד">
             <label><input type="radio" name="date" form="lead-form" value="פברואר, חמישי" checked><strong>פברואר – חמישי</strong><span>נפתח ביום חמישי, 11.2</span></label>
             <label><input type="radio" name="date" form="lead-form" value="פברואר, ראשון"><strong>פברואר – ראשון</strong><span>נפתח ביום ראשון, 14.2</span></label>
-            <label><input type="radio" name="date" form="lead-form" value="אפריל, חמישי" disabled><strong>אפריל – חמישי</strong><span>נפתח ביום חמישי, 29.4</span></label>
-            <label><input type="radio" name="date" form="lead-form" value="מאי, ראשון" disabled><strong>מאי – ראשון</strong><span>נפתח ביום ראשון, 2.5</span></label>
-            <label><input type="radio" name="date" form="lead-form" value="יולי מרוכז" disabled><strong>יולי מרוכז</strong><span><bdi dir="ltr">1.7–29.7</bdi>, בימי ראשון וחמישי</span></label>
+            <label><input type="radio" name="date" form="lead-form" value="אפריל, חמישי" disabled><strong>אפריל – חמישי</strong><span>נפתח ביום חמישי, 29.4</span><em>ההרשמה עוד לא נפתחה</em></label>
+            <label><input type="radio" name="date" form="lead-form" value="מאי, ראשון" disabled><strong>מאי – ראשון</strong><span>נפתח ביום ראשון, 2.5</span><em>ההרשמה עוד לא נפתחה</em></label>
+            <label><input type="radio" name="date" form="lead-form" value="יולי מרוכז" disabled><strong>יולי מרוכז</strong><span><bdi dir="ltr">1.7–29.7</bdi>, בימי ראשון וחמישי</span><em>ההרשמה עוד לא נפתחה</em></label>
           </fieldset>
         </div>
         <form class="form" id="lead-form" aria-label="הרשמה לחוג" novalidate>
