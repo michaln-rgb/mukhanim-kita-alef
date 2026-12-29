@@ -286,9 +286,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
       <h1>הילדים משחקים.<br>אתם יודעים במה להתמקד.</h1>
       <p class="lead">אפליקציה חינוכית להורים ולילדים לקראת כיתה א׳. הילדים יוצאים למסע של משחק ולמידה, ואתם מקבלים תמונת מצב ברורה של המיומנויות שלהם.</p>
       <div class="actions">
-        <!-- TODO before launch: replace href="#" with the real sign-up and login addresses -->
-        <a class="btn-primary" href="#" data-pending="signup">להרשמה לאפליקציה</a>
-        <a class="btn-outline btn-tall" href="#" data-pending="login">כניסה לאפליקציה</a>
+        <a class="btn-primary" href="https://readyforalef.com/">להרשמה לאפליקציה</a>
+        <a class="btn-outline btn-tall" href="https://readyforalef.com/login">כניסה לאפליקציה</a>
       </div>
     </div>
     <div class="phones-box">
@@ -395,7 +394,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C9D3B4"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#4A1F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>מסך הורים עם 21 מיומנויות למעקב</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C9D3B4"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#4A1F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ללא פרסומות</li>
         </ul>
-        <a class="btn-primary" href="#" data-pending="signup">להרשמה לאפליקציה</a>
+        <a class="btn-primary" href="https://readyforalef.com/">להרשמה לאפליקציה</a>
       </div>
     </div>
   </section>
@@ -438,9 +437,6 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
     toggle.setAttribute('aria-label',open?'סגירת תפריט':'פתיחת תפריט');
   });
   document.querySelectorAll('.mobile-menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')})});
-
-  // Buttons whose address is not known yet: do nothing on click
-  document.querySelectorAll('[data-pending]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
 
   // Parents screen animation: starts with the first skill already in the card,
   // and folds back to that same state before each loop, so the card never jumps

@@ -115,7 +115,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .dates input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:50%;cursor:pointer;transition:background-color .25s ease}
 .dates input:checked{background:radial-gradient(circle,var(--ink) 0 5.5px,#fff 6.5px)}
 .dates input:focus-visible{border-radius:50%}
-.dates label:hover input:not(:checked){background:rgba(255,255,255,.5)}
+.dates label:hover input:not(:checked):not(:disabled){background:rgba(255,255,255,.5)}
+.dates label:has(input:disabled){cursor:default;color:var(--muted)}
+.dates input:disabled{border-color:var(--muted);opacity:.35;cursor:default}
 .dates strong{font-weight:700;font-size:20px;white-space:nowrap}
 .form{flex:0 0 432px;background:#fff;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 32px rgba(74,31,42,.1)}
 .price{padding-bottom:16px;color:var(--muted);line-height:24px}
@@ -307,16 +309,16 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
           <fieldset class="dates" aria-label="בחירת מועד">
             <label><input type="radio" name="date" form="lead-form" value="פברואר, חמישי" checked><strong>פברואר – חמישי</strong><span>נפתח ביום חמישי, 11.2</span></label>
             <label><input type="radio" name="date" form="lead-form" value="פברואר, ראשון"><strong>פברואר – ראשון</strong><span>נפתח ביום ראשון, 14.2</span></label>
-            <label><input type="radio" name="date" form="lead-form" value="אפריל, חמישי"><strong>אפריל – חמישי</strong><span>נפתח ביום חמישי, 29.4</span></label>
-            <label><input type="radio" name="date" form="lead-form" value="מאי, ראשון"><strong>מאי – ראשון</strong><span>נפתח ביום ראשון, 2.5</span></label>
-            <label><input type="radio" name="date" form="lead-form" value="יולי מרוכז"><strong>יולי מרוכז</strong><span><bdi dir="ltr">1.7–29.7</bdi>, בימי ראשון וחמישי</span></label>
+            <label><input type="radio" name="date" form="lead-form" value="אפריל, חמישי" disabled><strong>אפריל – חמישי</strong><span>נפתח ביום חמישי, 29.4</span></label>
+            <label><input type="radio" name="date" form="lead-form" value="מאי, ראשון" disabled><strong>מאי – ראשון</strong><span>נפתח ביום ראשון, 2.5</span></label>
+            <label><input type="radio" name="date" form="lead-form" value="יולי מרוכז" disabled><strong>יולי מרוכז</strong><span><bdi dir="ltr">1.7–29.7</bdi>, בימי ראשון וחמישי</span></label>
           </fieldset>
         </div>
         <form class="form" id="lead-form" aria-label="הרשמה לחוג" novalidate>
           <div class="price">
             <p class="label">עלות הקורס</p>
             <strong>1,200 ₪</strong>
-            <p>ניתן לחלק לשני תשלומים: בשיעור הראשון ובשיעור הרביעי.</p>
+            <p>ניתן לחלק לשני תשלומים.</p>
           </div>
           <input class="field" id="f-name" name="name" type="text" placeholder="שם ההורה" autocomplete="name" required aria-label="שם ההורה">
           <input class="field" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" required aria-label="טלפון" dir="rtl">
