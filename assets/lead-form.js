@@ -13,6 +13,46 @@
   trap.type='checkbox';trap.name='botcheck';trap.hidden=true;trap.tabIndex=-1;
   form.appendChild(trap);
 
+  // Message after sending: a toast at the bottom on desktop, under the header on phones
+  // (at the bottom it would cover the submit button).
+  var css=document.createElement('style');
+  css.textContent=
+    '.toast{position:fixed;z-index:60;bottom:32px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-start;gap:16px;width:max-content;max-width:560px;padding:20px 20px 20px 12px;border-radius:16px;background:#fff;color:#4A1F2A;box-shadow:0 8px 28px rgba(30,10,16,.28);font-size:16px;line-height:24px;text-align:right}'+
+    '.toast[hidden]{display:none}'+
+    '.toast svg{flex:none;display:block}'+
+    '.toast div{flex:1}'+
+    '.toast strong{display:block;font-weight:700;font-size:18px;line-height:26px;margin-bottom:2px}'+
+    '.toast a{font-weight:500;text-decoration:underline;text-underline-offset:3px}'+
+    '.toast a:hover,.toast button:hover{color:#6A4650}'+
+    '.toast button{flex:none;display:block;width:40px;height:40px;padding:0;border:0;background:none;color:inherit;cursor:pointer}'+
+    '@media(max-width:640px){.toast{top:84px;bottom:auto;left:16px;right:16px;transform:none;width:auto;max-width:none}}';
+  document.head.appendChild(css);
+
+  var OK='<svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#C9D3B4"/><path d="M12.5 20.5 18 26 28 15" stroke="#4A1F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+    '<div><strong>תודה שפנית אליי!</strong>הפרטים התקבלו, אחזור אלייך בקרוב.</div>';
+  var FAIL='<svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F6B98E"/><path d="M20 11.5V22" stroke="#4A1F2A" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="27.5" r="1.5" fill="#4A1F2A"/></svg>'+
+    '<div><strong>משהו השתבש בדרך</strong>אפשר לנסות לשלוח שוב או לכתוב לי ישירות <a href="https://wa.me/972544872867" target="_blank" rel="noopener">בוואטסאפ</a>.</div>';
+  var CLOSE='<button type="button" aria-label="סגירת ההודעה"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M14 14 26 26M26 14 14 26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
+
+  var live=document.createElement('div'), toast=document.createElement('div'), hideTimer;
+  live.setAttribute('role','status');
+  toast.className='toast';toast.hidden=true;
+  live.appendChild(toast);document.body.appendChild(live);
+
+  function hideToast(){clearTimeout(hideTimer);toast.hidden=true}
+  // The thank-you closes by itself after 10 seconds, but not while someone is on it. An error stays until closed.
+  function countDown(){clearTimeout(hideTimer);if(toast.dataset.ok)hideTimer=setTimeout(hideToast,10000)}
+  function showToast(ok){
+    toast.dataset.ok=ok?'1':'';
+    toast.innerHTML=(ok?OK:FAIL)+CLOSE;
+    toast.hidden=false;
+    toast.querySelector('button').addEventListener('click',hideToast);
+    countDown();
+  }
+  ['mouseenter','focusin'].forEach(function(t){toast.addEventListener(t,function(){clearTimeout(hideTimer)})});
+  ['mouseleave','focusout'].forEach(function(t){toast.addEventListener(t,countDown)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideToast()});
+
   function chosen(name){
     return Array.prototype.filter.call(document.querySelectorAll('input[name="'+name+'"]'),function(i){return i.checked})
       .map(function(i){return i.value}).join(', ');
@@ -37,17 +77,13 @@
     data['עמוד']=page;
     if(trap.checked)data.botcheck=true;
 
+    hideToast();
     button.disabled=true;
     msg.textContent='הפרטים בדרך…';
     var stop=window.AbortController&&new AbortController(), timer=setTimeout(function(){if(stop)stop.abort()},15000);
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:stop?stop.signal:undefined})
       .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw new Error(j.message)})})
-      .then(function(){
-        form.reset();
-        if(form.querySelector('.thanks')){msg.textContent='';form.classList.add('sent')}
-        else msg.innerHTML='תודה! קיבלתי את הפרטים ואחזור אליכם בהקדם.<br>מיכל';
-      })
-      .catch(function(){msg.innerHTML='משהו השתבש, והפרטים לא נשלחו. אפשר לנסות שוב, או '+CALL.replace('אפשר ','')})
-      .then(function(){clearTimeout(timer);button.disabled=false});
+      .then(function(){form.reset();showToast(true)},function(){showToast(false)})
+      .then(function(){clearTimeout(timer);msg.textContent='';button.disabled=false});
   });
 })();
