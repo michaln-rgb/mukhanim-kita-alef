@@ -25,6 +25,12 @@
     '.toast a{font-weight:500;text-decoration:underline;text-underline-offset:3px}'+
     '.toast a:hover,.toast button:hover{color:#6A4650}'+
     '.toast button{flex:none;display:block;width:40px;height:40px;padding:0;border:0;background:none;color:inherit;cursor:pointer}'+
+    '#lead-form input[aria-invalid="true"]{border:2px solid #C4402F}'+
+    '#lead-form .fields input[aria-invalid="true"]{border-color:#E8694F}'+
+    '.field-error{display:flex;align-items:flex-start;gap:6px;margin-top:-6px;padding-right:8px;font-size:16px;line-height:22px;color:#A8321F}'+
+    '.field-error[hidden]{display:none}'+
+    '.field-error svg{flex:none;margin-top:1px}'+
+    '.fields .field-error{margin-top:6px;color:#F6B98E}'+ // home page: on bordeaux
     '@media(max-width:640px){.toast{top:84px;bottom:auto;left:16px;right:16px;transform:none;width:auto;max-width:none}}';
   document.head.appendChild(css);
 
@@ -53,6 +59,20 @@
   ['mouseleave','focusout'].forEach(function(t){toast.addEventListener(t,countDown)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hideToast()});
 
+  // Error under a field. An empty text clears it.
+  function mark(input,text){
+    var box=document.getElementById(input.id+'-error');
+    if(!box){
+      box=document.createElement('p');box.id=input.id+'-error';box.className='field-error';
+      input.insertAdjacentElement('afterend',box);
+      input.setAttribute('aria-describedby',box.id);
+      input.addEventListener('input',function(){mark(input,'')});
+    }
+    input.setAttribute('aria-invalid',!!text);
+    box.hidden=!text;
+    box.innerHTML=text&&'<svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="10" r="7"/><path d="M8 6.5V10.5M8 13.2V13.3"/></svg><span>'+text+'</span>';
+  }
+
   function chosen(name){
     return Array.prototype.filter.call(document.querySelectorAll('input[name="'+name+'"]'),function(i){return i.checked})
       .map(function(i){return i.value}).join(', ');
@@ -63,10 +83,9 @@
     if(button.disabled)return;
     var name=f.name.value.trim(), phone=f.phone.value.replace(/[\s-]/g,'');
     var okPhone=/^(\+972|0)\d{8,9}$/.test(phone);
-    f.name.setAttribute('aria-invalid',!name);
-    f.phone.setAttribute('aria-invalid',!okPhone);
-    if(!name){msg.textContent='נשמח לדעת איך קוראים לכם';f.name.focus();return}
-    if(!okPhone){msg.textContent='נראה שמספר הטלפון לא מלא';f.phone.focus();return}
+    mark(f.name,name?'':'יש להזין שם');
+    mark(f.phone,okPhone?'':phone?'יש להזין מספר טלפון תקין':'יש להזין מספר טלפון');
+    if(!name||!okPhone){(name?f.phone:f.name).focus();return}
     if(!ACCESS_KEY){msg.innerHTML='הטופס עדיין לא פעיל, והפרטים לא נשלחו. '+CALL;return}
 
     var page=/\/(index\.html)?$/.test(location.pathname)?'דף הבית':document.title.split(' · ')[0];
