@@ -323,20 +323,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   });
   document.querySelectorAll('.mobile-menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')})});
 
-  // Lead form. TODO: connect a form service, then show the thank-you (class 'sent') only on success.
-  // Until then the form says plainly that nothing was sent.
-  var form=document.getElementById('lead-form'), msg=form.querySelector('.form-msg');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=form.name.value.trim(), phone=form.phone.value.replace(/[\s-]/g,'');
-    form.name.setAttribute('aria-invalid',!name);
-    var okPhone=/^(\+972|0)\d{8,9}$/.test(phone);
-    form.phone.setAttribute('aria-invalid',!okPhone);
-    if(!name){msg.textContent='נשמח לדעת איך קוראים לכם';form.name.focus();return}
-    if(!okPhone){msg.textContent='נראה שמספר הטלפון לא מלא';form.phone.focus();return}
-    msg.innerHTML='הטופס עדיין לא פעיל, והפרטים לא נשלחו. אפשר להתקשר אליי: <a href="tel:+972544872867" dir="ltr">054-4872867</a>';
-  });
 })();
 </script>
+<script src="assets/lead-form.js"></script>
 </body>
 </html>
