@@ -1,8 +1,8 @@
 // Lead forms on all pages. Sends the details to Michal Wolf's inbox through Web3Forms.
 // The key is public by design: it can only send mail to the address it was created for.
-// While it is empty, the form says plainly that nothing was sent.
+// If it is emptied, the form says plainly that nothing was sent.
 (function(){
-  var ACCESS_KEY='';
+  var ACCESS_KEY='d86d2679-371e-4113-b9a7-2d128298c0bd';
   var CALL='אפשר להתקשר אליי: <a href="tel:+972544872867" dir="ltr">054-4872867</a>';
 
   var form=document.getElementById('lead-form'), f=form.elements;
