@@ -34,11 +34,9 @@
     '.toast a:hover,.toast button:hover{color:#6A4650}'+
     '.toast button{flex:none;display:block;width:40px;height:40px;padding:0;border:0;background:none;color:inherit;cursor:pointer}'+
     '#lead-form input[aria-invalid="true"]{border:2px solid #C4402F}'+
-    '#lead-form .fields input[aria-invalid="true"]{border-color:#E8694F}'+
     '.field-error{display:flex;align-items:flex-start;gap:6px;margin-top:-6px;padding-right:8px;font-size:16px;line-height:22px;color:#A8321F}'+
     '.field-error[hidden]{display:none}'+
     '.field-error svg{flex:none;margin-top:1px}'+
-    '.fields .field-error{margin-top:6px;color:#F6B98E}'+ // home page: on bordeaux
     '@media(max-width:640px){.toast{top:84px;bottom:auto;left:16px;right:16px;transform:none;width:auto;max-width:none}}';
   document.head.appendChild(css);
 

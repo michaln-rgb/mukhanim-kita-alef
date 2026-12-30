@@ -48,11 +48,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .nav a{position:relative;padding:4px 0}
 .nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .25s}
 .nav a:hover::after{transform:scaleX(1)}
-.btn-outline,.btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
+.btn-outline,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap}
 .btn-outline{border:1px solid var(--ink);background:#fff}
 .btn-outline:hover{background:var(--beige)}
-.btn-solid{background:var(--peach);color:var(--ink);height:56px}
-.btn-solid:hover{background:#F3A979}
+.btn-primary{height:56px;background:var(--ink);color:#fff;height:56px}
+.btn-primary:hover{background:var(--muted)}
 .menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center}
 .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
 .menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;right:0}
@@ -108,31 +108,29 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 /* Closing + form */
 .closing{background:var(--ink);color:var(--cream);padding:104px 0}
 .closing .inner{display:flex;align-items:center;justify-content:space-between;gap:64px}
-.closing .statement{width:606px;max-width:100%;display:flex;flex-direction:column;gap:32px}
+.closing .statement{flex:0 1 606px;min-width:0;display:flex;flex-direction:column;gap:32px}
 .closing h2{font-weight:700;font-size:96px;line-height:1}
 .closing h2 span{display:block}
 .closing .sub{font-size:20px;color:var(--rose);max-width:560px}
-.form{width:431px;max-width:100%;display:flex;flex-direction:column;gap:56px}
-.form .title{font-weight:500;font-size:20px;line-height:28px}
-.form .body{display:flex;flex-direction:column;gap:40px;align-items:flex-start}
-.form .group{display:flex;flex-direction:column;gap:16px;width:100%}
-.fields{display:flex;gap:16px}
-.field{flex:1;min-width:0}
-.field input{width:100%;height:52px;border-radius:999px;border:1px solid var(--field-line);background:#fff;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);text-align:right}
-.field input::placeholder{color:var(--muted)}
-.field input:focus{outline:2px solid var(--peach);outline-offset:2px}
-.field input[aria-invalid="true"]{border-color:#C0392B}
-.interests{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:0}
-.chips{display:flex;gap:10px;flex-wrap:nowrap}
-.interests legend{float:right;font-weight:500;font-size:16px;color:var(--rose);margin-left:4px}
+.form{flex:0 0 432px;background:#fff;color:var(--ink);border-radius:16px;padding:40px}
+.form .title{font-weight:700;font-size:22px;line-height:30px;margin-bottom:12px}
+.form .body{display:flex;flex-direction:column;gap:12px}
+.interests{min-width:0;margin-bottom:12px;border:0}
+.interests legend{font-weight:500;font-size:16px;line-height:24px}
+.chips{display:flex;gap:8px;margin-top:16px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--field-line);background:#fff;color:var(--ink);font-size:16px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.chip label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--field-line);background:var(--beige);font-size:16px;cursor:pointer}
 .chip label::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chip input:checked + label{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c)}
-.chip input:focus-visible + label{outline:2px solid var(--peach);outline-offset:2px}
-.form-msg{font-size:16px;color:var(--cream)}
+.chip input:focus-visible + label{outline:2px solid var(--orange);outline-offset:2px}
+.form .field{width:100%;height:58px;border-radius:999px;border:1px solid var(--field-line);background:#fff;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);text-align:right}
+.form .field::placeholder{color:var(--muted);opacity:1}
+.form .field:focus{outline:2px solid var(--orange);outline-offset:2px}
+.form .field[aria-invalid="true"]{border-color:#C0392B}
+.form-msg{font-size:16px;line-height:24px}
 .form-msg:empty{display:none}
+.form .btn-primary{width:100%;margin-top:12px}
 
 /* Footer */
 .footer{background:var(--ink);color:var(--rose);border-top:1px solid rgba(251,246,239,.2)}
@@ -152,6 +150,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 
 /* Responsive */
 @media (max-width:1280px){:root{--pad:64px}.hero h1 .l1{font-size:68px}.hero h1 .l2{font-size:54px}.closing h2{font-size:80px}}
+@media (max-width:1240px){.closing h2{font-size:60px}}
 @media (max-width:1024px){
   :root{--pad:40px}
   .header .bar{padding:12px 24px}
@@ -166,7 +165,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .portrait{width:100%;max-width:380px;align-self:center}
   .cards,.quotes{grid-template-columns:1fr 1fr}
   .closing .inner{flex-direction:column;align-items:stretch}
-  .closing .statement,.form{width:100%}
+  .closing .statement{flex:none}
+  .form{flex:none;width:100%;max-width:520px}
   .closing h2{font-size:72px}
 }
 @media (min-width:1025px){.mobile-menu{display:none}}
@@ -181,7 +181,6 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .hero-text .lead br,.hero-text .bio br,.closing .sub br{display:none}
   .hero-links{gap:20px}
   .portrait{height:320px}
-  .form .body{gap:28px}
   .tracks{padding-bottom:64px}
   .cards,.quotes{grid-template-columns:1fr;margin-top:28px}
   .card h3{font-size:24px}
@@ -191,13 +190,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   .closing{padding:64px 0}
   .closing h2{font-size:52px}
   .closing .sub{font-size:18px}
-  .form{gap:28px}
-  .fields{flex-direction:column}
-  .interests legend{float:none;width:100%;margin:0 0 10px}
-  .chips{gap:8px}
-  .chip label{padding:8px 12px}
-  .form .btn-solid{width:100%}
+  .form{max-width:none;padding:32px 24px}
   .footer .cols{flex-direction:column}
+}
+@media (max-width:374px){
+  .closing h2{font-size:44px}
+  .form{padding:24px 16px}
+  .chip label{padding:8px 10px;gap:6px}
 }
 </style>
 </head>
@@ -300,22 +299,18 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
       <form class="form" id="lead-form" novalidate>
         <p class="title">השאירו פרטים ואחזור אליכם</p>
         <div class="body">
-          <div class="group">
-            <div class="fields">
-              <div class="field"><label class="sr" for="f-name" hidden>שם</label><input id="f-name" name="name" type="text" placeholder="שם" autocomplete="name" required aria-label="שם"></div>
-              <div class="field"><label class="sr" for="f-phone" hidden>טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" required aria-label="טלפון" dir="rtl"></div>
-            </div>
-            <fieldset class="interests">
-              <legend>מה מעניין אתכם?</legend>
-              <div class="chips">
+          <fieldset class="interests">
+            <legend>מה מעניין אתכם?</legend>
+            <div class="chips">
               <span class="chip" style="--c:var(--orange);--bg:#FDEBDD"><input type="checkbox" id="i-course" name="interest" value="חוג"><label for="i-course">חוג</label></span>
               <span class="chip" style="--c:var(--green);--bg:#EEF2E6"><input type="checkbox" id="i-alef" name="interest" value="אָלֶף"><label for="i-alef">אָלֶף</label></span>
               <span class="chip" style="--c:var(--purple);--bg:#ECEDF6"><input type="checkbox" id="i-lecture" name="interest" value="הרצאה"><label for="i-lecture">הרצאה</label></span>
-              </div>
-            </fieldset>
-            <p class="form-msg" role="alert" aria-live="polite"></p>
-          </div>
-          <button class="btn-solid" type="submit"><span>בואו נדבר</span><img src="assets/arrow24.svg" width="24" height="24" alt=""></button>
+            </div>
+          </fieldset>
+          <input class="field" id="f-name" name="name" type="text" placeholder="שם" autocomplete="name" required aria-label="שם">
+          <input class="field" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" required aria-label="טלפון" dir="rtl">
+          <p class="form-msg" role="alert" aria-live="polite"></p>
+          <button class="btn-primary" type="submit">בואו נדבר</button>
         </div>
       </form>
     </div>
