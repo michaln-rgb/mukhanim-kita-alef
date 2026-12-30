@@ -8,6 +8,14 @@
   var form=document.getElementById('lead-form'), f=form.elements;
   var msg=form.querySelector('.form-msg'), button=form.querySelector('[type=submit]');
 
+  // The header button leads here. Put the cursor in the name field, so the click is felt even
+  // when the form is already on screen. Not on touch screens, where it would open the keyboard.
+  function arrive(){
+    if(matchMedia('(hover:hover)').matches)setTimeout(function(){f.name.focus({preventScroll:true})},50);
+  }
+  document.querySelectorAll('.header a[href="#contact"]').forEach(function(a){a.addEventListener('click',arrive)});
+  if(location.hash==='#contact')arrive();
+
   // Hidden from people; only bots tick it.
   var trap=document.createElement('input');
   trap.type='checkbox';trap.name='botcheck';trap.hidden=true;trap.tabIndex=-1;
